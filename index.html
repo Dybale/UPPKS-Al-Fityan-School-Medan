@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UPPKS SMAS Al-Fityan School Medan | Unit Pelatihan dan Pembinaan Konselor Sebaya</title>
-  <meta name="description" content="Website resmi Unit Pelatihan dan Pembinaan Konselor Sebaya (UPPKS) SMAS Al-Fityan School Medan. Ruang Edukasi kesehatan mental, anti-bullying, modul pembinaan, dan layanan Teman Cerita." />
+  <meta name="description" content="Website resmi Unit Pelatihan dan Pembinaan Konselor Sebaya (UPPKS) SMAS Al-Fityan School Medan. Ruang Edukasi kesehatan mental, anti-bullying, modul pembinaan, pengumuman seleksi, dan layanan Teman Cerita." />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -307,12 +307,21 @@
       object-fit: cover;
       opacity: 0;
       transform: scale(1.06);
-      transition: opacity 1.4s ease-in-out, transform 6s ease-out;
+      transition: opacity 1.6s ease-in-out;
+      animation: heroKenBurns 15s ease-in-out infinite alternate;
+      will-change: transform, opacity;
       z-index: 0;
     }
     .slide-bg.active {
       opacity: 1;
-      transform: scale(1);
+    }
+    .slide-bg:nth-child(1) { --kx: -2.5%; --ky: -1.5%; }
+    .slide-bg:nth-child(2) { --kx: 2.5%;  --ky: -1%; }
+    .slide-bg:nth-child(3) { --kx: -2%;   --ky: 2%; }
+    .slide-bg:nth-child(4) { --kx: 2.5%;  --ky: 1.5%; }
+    @keyframes heroKenBurns {
+      from { transform: scale(1.04) translate(0, 0); }
+      to   { transform: scale(1.16) translate(var(--kx), var(--ky)); }
     }
 
     @keyframes bounceScroll {
@@ -336,9 +345,153 @@
       border-color: #0b1628;
       box-shadow: 0 6px 18px -4px rgba(11, 22, 40, 0.28);
     }
+
+    /* ===== LATAR HERO BERGERAK (PREMIUM) ===== */
+    .hero-fx { position: absolute; inset: 0; z-index: 15; pointer-events: none; overflow: hidden; }
+    .fx-blob { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; mix-blend-mode: screen; will-change: transform; }
+    .fx-blob.gold { left: -22vmax; top: -30vmax;
+      background: radial-gradient(circle, rgba(250,208,90,.26), rgba(250,208,90,0) 62%);
+      animation: heroDriftA 20s ease-in-out infinite; }
+    .fx-blob.blue { right: -26vmax; bottom: -34vmax;
+      background: radial-gradient(circle, rgba(60,110,255,.30), rgba(60,110,255,0) 62%);
+      animation: heroDriftB 24s ease-in-out infinite; }
+    @keyframes heroDriftA { 0%,100% { transform: translate(0,0); } 50% { transform: translate(16vmax,10vmax); } }
+    @keyframes heroDriftB { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-14vmax,-9vmax); } }
+    .fx-sweep { position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255,236,170,.10) 45%, rgba(255,246,210,.20) 50%, rgba(255,236,170,.10) 55%, transparent 100%);
+      transform: translateX(-130%) skewX(-12deg); animation: heroSweep 10s ease-in-out 1.5s infinite; }
+    @keyframes heroSweep { 0% { transform: translateX(-130%) skewX(-12deg); } 45%,100% { transform: translateX(330%) skewX(-12deg); } }
+    .fx-vignette { position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(2,11,31,.55) 100%); }
+    .fx-dust { position: absolute; bottom: -12px; border-radius: 50%;
+      background: rgba(250,208,90,.9); box-shadow: 0 0 10px rgba(250,208,90,.7);
+      animation: heroDust linear infinite; opacity: 0; }
+    @keyframes heroDust {
+      0% { transform: translate(0,0); opacity: 0; }
+      12% { opacity: .85; }
+      85% { opacity: .5; }
+      100% { transform: translate(var(--dx), -105vh); opacity: 0; }
+    }
+    .gold-shimmer-text {
+      background: linear-gradient(100deg, #E5C158 0%, #FAD05A 30%, #fff6cf 50%, #FAD05A 70%, #E5C158 100%);
+      background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: goldShimmer 6s ease-in-out infinite; }
+    @keyframes goldShimmer { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .slide-bg, .fx-blob, .fx-sweep, .fx-dust, .gold-shimmer-text { animation: none !important; }
+      .fx-dust { display: none; }
+    }
+
+    /* ===== LATAR BERGERAK SELURUH HALAMAN (DI BAWAH HERO SAMPAI FOOTER) ===== */
+    .site-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+      background: linear-gradient(180deg, #f8f6f0 0%, #f2eee2 100%); }
+    .site-bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s ease; }
+    .site-bg-video.on { opacity: .30; mix-blend-mode: soft-light; }
+    .sb-blob { position: absolute; border-radius: 50%; will-change: transform; }
+    .sb-1 { width: 70vmax; height: 70vmax; left: -22vmax; top: -18vmax;
+      background: radial-gradient(circle, rgba(229,184,75,.34), rgba(229,184,75,0) 62%); animation: sbDrift1 24s ease-in-out infinite; }
+    .sb-2 { width: 75vmax; height: 75vmax; right: -28vmax; top: 10vh;
+      background: radial-gradient(circle, rgba(40,90,220,.17), rgba(40,90,220,0) 62%); animation: sbDrift2 28s ease-in-out infinite; }
+    .sb-3 { width: 65vmax; height: 65vmax; left: 15vw; bottom: -30vmax;
+      background: radial-gradient(circle, rgba(250,208,90,.30), rgba(250,208,90,0) 62%); animation: sbDrift3 32s ease-in-out infinite; }
+    @keyframes sbDrift1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(18vmax,14vmax) scale(1.12); } }
+    @keyframes sbDrift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-16vmax,18vmax) scale(1.1); } }
+    @keyframes sbDrift3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(22vmax,-12vmax) scale(1.15); } }
+    .sb-sheen { position: absolute; inset: -20%;
+      background: linear-gradient(115deg, transparent 38%, rgba(255,250,225,.55) 50%, transparent 62%);
+      background-size: 240% 100%; animation: sbSheen 16s ease-in-out infinite; }
+    @keyframes sbSheen { 0% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
+    .sb-dust { position: absolute; bottom: -12px; border-radius: 50%; opacity: 0;
+      background: rgba(207,163,52,.65); box-shadow: 0 0 8px rgba(229,184,75,.55); animation: sbDust linear infinite; }
+    @keyframes sbDust { 0% { transform: translate(0,0); opacity: 0; } 12% { opacity: .8; } 85% { opacity: .45; } 100% { transform: translate(var(--dx), -108vh); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .sb-blob, .sb-sheen, .sb-dust { animation: none !important; } .sb-dust { display: none; } }
+
+    /* ===== LATAR BERBEDA UNTUK SETIAP BAGIAN ===== */
+    .theme { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease; overflow: hidden; }
+    .theme.on { opacity: 1; }
+    .theme:not(.on) * { animation-play-state: paused !important; }
+    .t1 { background: linear-gradient(180deg, #f8f6f0 0%, #f2eee2 100%); }
+    /* 2. Gelombang mutiara */
+    .t2 { background: linear-gradient(180deg, #f6f9ff 0%, #e6eefb 100%); }
+    .wv { position: absolute; left: 0; width: 200%; will-change: transform; }
+    .wv svg { display: block; width: 100%; height: 100%; }
+    .wv1 { bottom: 0; height: 34vh; animation: wavMove 22s linear infinite; }
+    .wv2 { bottom: 4vh; height: 30vh; animation: wavMove 32s linear infinite reverse; }
+    .wv3 { bottom: -2vh; height: 26vh; animation: wavMove 15s linear infinite; }
+    @keyframes wavMove { to { transform: translateX(-50%); } }
+    /* 3. Cincin kerajaan */
+    .t3 { background: radial-gradient(ellipse at 70% 40%, #fffaf0 0%, #f6efdc 100%); }
+    .rg { position: absolute; left: 68%; top: 46%; border-radius: 50%; transform: translate(-50%,-50%); border: 1.5px solid rgba(207,163,52,.38); }
+    .rg1 { width: 52vmin; height: 52vmin; animation: rgSpin 60s linear infinite; border-style: solid; }
+    .rg2 { width: 74vmin; height: 74vmin; border-style: dashed; border-color: rgba(207,163,52,.32); animation: rgSpin 90s linear infinite reverse; }
+    .rg3 { width: 98vmin; height: 98vmin; border-width: 7px; border-style: dotted; border-color: rgba(207,163,52,.30); animation: rgSpin 120s linear infinite; }
+    .rg4 { width: 128vmin; height: 128vmin; border-style: solid; border-color: rgba(11,36,94,.12); animation: rgSpin 150s linear infinite reverse; }
+    .rg5 { left: 14%; top: 82%; width: 60vmin; height: 60vmin; border-style: dashed; border-color: rgba(207,163,52,.28); animation: rgSpin 80s linear infinite; }
+    @keyframes rgSpin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+    /* 4. Kisi emas + sorot cahaya */
+    .t4 { background: linear-gradient(135deg, #fbf8ef 0%, #f3ecd6 100%); }
+    .lt { position: absolute; inset: -60px; background-image:
+      linear-gradient(45deg, rgba(207,163,52,.13) 1px, transparent 1px),
+      linear-gradient(-45deg, rgba(207,163,52,.13) 1px, transparent 1px);
+      background-size: 72px 72px; animation: ltMove 40s linear infinite; }
+    @keyframes ltMove { to { transform: translate(72px, 72px); } }
+    .sp { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; left: -10vmax; top: -10vmax;
+      background: radial-gradient(circle, rgba(255,244,200,.85), rgba(255,244,200,0) 60%); animation: spMove 26s ease-in-out infinite; }
+    @keyframes spMove { 0%,100% { transform: translate(0,0); } 33% { transform: translate(70vw,12vh); } 66% { transform: translate(30vw,60vh); } }
+    /* 5. Pita emas mengalir */
+    .t5 { background: linear-gradient(180deg, #f9f7f1 0%, #f4efe3 100%); }
+    .t5 svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .rb-base { fill: none; stroke: rgba(207,163,52,.22); stroke-width: 1.5; }
+    .rb-flow { fill: none; stroke: url(#rbGrad); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 260 1500; animation: rbFlow 9s linear infinite; }
+    @keyframes rbFlow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1760; } }
+    /* 6. Bokeh rose-gold */
+    .t6 { background: linear-gradient(180deg, #fcf6ef 0%, #f7e9dd 100%); }
+    .bk { position: absolute; bottom: -20vmin; border-radius: 50%; animation: bkRise linear infinite; }
+    @keyframes bkRise { 0% { transform: translate(0,0) scale(.8); opacity: 0; } 15% { opacity: 1; } 85% { opacity: .8; } 100% { transform: translate(var(--dx), -125vh) scale(1.15); opacity: 0; } }
+    /* 7. Kabut lavender + bintang */
+    .t7 { background: linear-gradient(180deg, #f3f5fc 0%, #e6eaf7 100%); }
+    .ms { position: absolute; width: 60vmax; height: 40vmax; border-radius: 50%; }
+    .ms1 { left: -15vmax; top: 5vh; background: radial-gradient(circle, rgba(120,140,230,.22), transparent 65%); animation: mistA 30s ease-in-out infinite; }
+    .ms2 { right: -15vmax; bottom: -5vh; background: radial-gradient(circle, rgba(229,184,75,.22), transparent 65%); animation: mistB 36s ease-in-out infinite; }
+    @keyframes mistA { 0%,100% { transform: translate(0,0); } 50% { transform: translate(30vw,10vh); } }
+    @keyframes mistB { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-28vw,-12vh); } }
+    .st { position: absolute; background: #d9a92f; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+      opacity: 0; animation: twk ease-in-out infinite; }
+    @keyframes twk { 0%,100% { opacity: 0; transform: scale(.4) rotate(0deg); } 50% { opacity: .9; transform: scale(1) rotate(45deg); } }
+    /* 8. Cahaya fajar */
+    .t8 { background: linear-gradient(0deg, #fbe9b8 0%, #fff7e3 55%, #fffdf6 100%); }
+    .ry { position: absolute; left: 50%; bottom: -70vmax; width: 140vmax; height: 140vmax; margin-left: -70vmax; border-radius: 50%;
+      background: repeating-conic-gradient(from 0deg, rgba(250,208,90,.30) 0deg 5deg, transparent 5deg 16deg);
+      -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 62%); mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+      animation: raySpin 80s linear infinite; }
+    @keyframes raySpin { to { transform: rotate(360deg); } }
+    .ry-glow { position: absolute; left: 50%; bottom: -20vh; width: 90vmax; height: 50vmax; margin-left: -45vmax; border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(250,208,90,.55), transparent 65%); animation: rayPulse 7s ease-in-out infinite; }
+    @keyframes rayPulse { 0%,100% { opacity: .6; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.06); } }
+    @media (prefers-reduced-motion: reduce) { .wv, .rg, .lt, .sp, .rb-flow, .bk, .ms, .st, .ry, .ry-glow { animation: none !important; } }
+
+    /* Tombol Pintasan Cepat (Quick Jump) */
+    #quick-jump-fab {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-gold selection:text-navy">
+
+  <!-- LATAR BERGERAK (tampil di belakang semua bagian di bawah hero sampai footer).
+       Opsional: taruh file video "bg-video.mp4" di folder yang sama dengan index.html, otomatis diputar loop. -->
+  <div class="site-bg" id="site-bg">
+    <div class="theme t1 on" data-theme="1"><div class="sb-blob sb-1"></div><div class="sb-blob sb-2"></div><div class="sb-blob sb-3"></div><div class="sb-sheen"></div></div>
+    <div class="theme t2" data-theme="2"><div class="wv wv2"><svg viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="M0,160 C240,60 480,260 720,160 C960,60 1200,260 1440,160 C1680,60 1920,260 2160,160 C2400,60 2640,260 2880,160 V320 H0 Z" fill="rgba(229,184,75,.16)"/></svg></div><div class="wv wv1"><svg viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="M0,160 C240,60 480,260 720,160 C960,60 1200,260 1440,160 C1680,60 1920,260 2160,160 C2400,60 2640,260 2880,160 V320 H0 Z" fill="rgba(60,110,220,.16)"/></svg></div><div class="wv wv3"><svg viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="M0,160 C240,60 480,260 720,160 C960,60 1200,260 1440,160 C1680,60 1920,260 2160,160 C2400,60 2640,260 2880,160 V320 H0 Z" fill="rgba(110,160,245,.18)"/></svg></div></div>
+    <div class="theme t3" data-theme="3"><div class="rg rg4"></div><div class="rg rg3"></div><div class="rg rg2"></div><div class="rg rg1"></div><div class="rg rg5"></div></div>
+    <div class="theme t4" data-theme="4"><div class="lt"></div><div class="sp"></div></div>
+    <div class="theme t5" data-theme="5" id="th-ribbon"></div>
+    <div class="theme t6" data-theme="6" id="th-bokeh"></div>
+    <div class="theme t7" data-theme="7" id="th-stars"><div class="ms ms1"></div><div class="ms ms2"></div></div>
+    <div class="theme t8" data-theme="8"><div class="ry-glow"></div><div class="ry"></div></div>
+    <video class="site-bg-video" autoplay muted loop playsinline preload="auto" src="bg-video.mp4"
+           onloadeddata="this.classList.add('on')" onerror="this.remove()"></video>
+  </div>
 
   <!-- ANIMASI PEMBUKA LOGO UPPKS (SPLASH SCREEN) -->
   <div id="uppks-splash" role="dialog" aria-label="Animasi Pembuka Logo UPPKS">
@@ -393,14 +546,14 @@
         </a>
 
         <!-- Navigasi Desktop -->
-        <nav class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-gray-600">
+        <nav class="hidden lg:flex items-center space-x-5 text-sm font-semibold text-gray-600">
           <a href="#beranda" class="hover:text-navy transition">Beranda</a>
-          <a href="#about" class="hover:text-navy transition">Profil UPPKS</a>
           <a href="#edukasi" class="text-navy font-bold flex items-center gap-1.5 hover:text-gold-dark transition">
             <span class="w-2 h-2 rounded-full bg-gold"></span>
             <span>Ruang Edukasi</span>
           </a>
-          <a href="#katalog-program" class="hover:text-navy transition">Modul &amp; Alur</a>
+          <a href="#about" class="hover:text-navy transition">Profil &amp; Modul</a>
+          <a href="#pengumuman-seleksi" class="hover:text-navy transition">Pengumuman</a>
           <a href="#temancerita" class="hover:text-navy transition">Teman Cerita</a>
           <a href="#qna" class="hover:text-navy transition">QnA</a>
           <button
@@ -426,11 +579,11 @@
       <!-- Dropdown Mobile Menu -->
       <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-gray-200 px-6 py-5 space-y-3 text-sm font-semibold shadow-lg">
         <a href="#beranda" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-navy py-1.5">Beranda</a>
-        <a href="#about" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-navy py-1.5">Profil UPPKS</a>
         <a href="#edukasi" onclick="toggleMobileMenu()" class="block text-navy font-bold py-1.5 flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-gold"></span> Ruang Edukasi
         </a>
-        <a href="#katalog-program" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-navy py-1.5">Modul &amp; Alur Pembinaan</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-navy py-1.5">Profil &amp; Modul Pembinaan</a>
+        <a href="#pengumuman-seleksi" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-navy py-1.5">Pengumuman Seleksi</a>
         <a href="#temancerita" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-navy py-1.5">Teman Cerita</a>
         <a href="#qna" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-navy py-1.5">QnA</a>
         <a href="https://forms.gle/MYV9UsqKePXuBCHD7" target="_blank" class="block text-center bg-navy text-gold py-3 rounded-xl font-bold mt-2 shadow">
@@ -450,21 +603,29 @@
       <!-- Overlay Royal Navy -->
       <div class="absolute inset-0 bg-gradient-to-b from-navy-dark/90 via-navy/85 to-navy-dark/95 z-10"></div>
 
+      <!-- Efek Latar Bergerak: cahaya, kilau, debu emas -->
+      <div class="hero-fx" id="hero-fx" aria-hidden="true">
+        <div class="fx-blob gold"></div>
+        <div class="fx-blob blue"></div>
+        <div class="fx-sweep"></div>
+        <div class="fx-vignette"></div>
+      </div>
+
       <!-- Konten Utama Hero -->
       <div class="max-w-4xl mx-auto space-y-6 relative z-20 my-auto" data-aos="fade-up" data-aos-duration="900">
         <span class="bg-gold/15 text-gold-light text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full border border-gold/40 inline-block backdrop-blur-sm">
           ✨ Unit Pelatihan dan Pembinaan Konselor Sebaya • Since 2022
         </span>
         <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
-          UPPKS <span class="text-gold-light">SMAS Al-Fityan School Medan</span>
+          UPPKS <span class="gold-shimmer-text">SMAS Al-Fityan School Medan</span>
         </h1>
         <p class="text-base sm:text-lg text-gray-200 max-w-2xl mx-auto leading-relaxed font-normal">
           Membangun ruang sekolah yang aman, suportif, dan berempati melalui edukasi kesehatan mental, gerakan anti-bullying, pelatihan konselor sebaya, serta pendampingan yang terpercaya.
         </p>
         <div class="flex flex-col sm:flex-row justify-center gap-4 pt-4">
-          <a href="#edukasi" class="bg-gold text-navy font-bold px-8 py-3.5 rounded-full shadow-lg hover:bg-gold-light transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-            <i class="fa-solid fa-book-open-reader"></i>
-            <span>Jelajahi Ruang Edukasi</span>
+          <a href="#pengumuman-seleksi" class="bg-gold text-navy font-bold px-8 py-3.5 rounded-full shadow-lg hover:bg-gold-light transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-bullhorn"></i>
+            <span>Pengumuman Seleksi</span>
           </a>
           <a href="https://forms.gle/MYV9UsqKePXuBCHD7" target="_blank" class="bg-white/10 border border-white/25 text-white font-semibold px-8 py-3.5 rounded-full hover:bg-white/20 transition backdrop-blur-sm">
             Open Recruitment 2027/2028
@@ -523,19 +684,19 @@
           </div>
         </a>
 
-        <a href="#about" class="modern-card p-7 rounded-2xl flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="200">
+        <a href="#pengumuman-seleksi" class="modern-card p-7 rounded-2xl flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="200">
           <div>
             <div class="w-12 h-12 rounded-xl bg-gold/20 text-navy flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
-              <i class="fa-solid fa-shield-halved"></i>
+              <i class="fa-solid fa-bullhorn"></i>
             </div>
-            <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Tentang Kami</span>
-            <h3 class="text-lg font-extrabold text-navy mt-1 mb-2">Profil &amp; 4 Pilar</h3>
+            <span class="text-[11px] font-bold text-gold-dark uppercase tracking-wider">Hasil Seleksi</span>
+            <h3 class="text-lg font-extrabold text-navy mt-1 mb-2">Pengumuman UPPKS</h3>
             <p class="text-gray-600 text-sm leading-relaxed">
-              Mengenal tujuan UPPKS dan prinsip Competence, Responsiveness, Professionalism, &amp; Confidentiality.
+              Cek daftar nama peserta yang diterima seleksi beserta bidang penempatan dan jadwal orientasi.
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-navy">
-            <span>Lihat Profil</span>
+            <span>Cek Pengumuman</span>
             <i class="fa-solid fa-arrow-right text-gold-dark group-hover:translate-x-1 transition-transform"></i>
           </div>
         </a>
@@ -579,7 +740,7 @@
     <!-- ===================================================================== -->
     <!-- SECTION KHUSUS: RUANG EDUKASI (KESEHATAN MENTAL, BULLYING & KASUS)    -->
     <!-- ===================================================================== -->
-    <section id="edukasi" class="py-24 bg-white border-y border-gray-200 px-4 sm:px-6 lg:px-8">
+    <section id="edukasi" class="py-24 bg-white/75 backdrop-blur-[2px] border-y border-gray-200 px-4 sm:px-6 lg:px-8">
       <div class="max-w-7xl mx-auto">
 
         <!-- Header Section Ruang Edukasi -->
@@ -827,7 +988,7 @@
 
       <div id="program-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <!-- Card 1 -->
-        <article data-category="pelatihan" class="program-card rounded-2xl border border-navy/10 bg-white p-6 shadow-card">
+        <article data-category="pelatihan" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
           <div class="flex items-center justify-between">
             <span class="rounded-lg bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">Pelatihan Dasar</span>
             <span class="text-xs font-semibold text-navy/60">Komunikasi Inti</span>
@@ -839,7 +1000,7 @@
         </article>
 
         <!-- Card 2 -->
-        <article data-category="pelatihan" class="program-card rounded-2xl border border-navy/10 bg-white p-6 shadow-card">
+        <article data-category="pelatihan" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
           <div class="flex items-center justify-between">
             <span class="rounded-lg bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">Pelatihan Dasar</span>
             <span class="text-xs font-semibold text-navy/60">Kode Etik</span>
@@ -851,7 +1012,7 @@
         </article>
 
         <!-- Card 3 -->
-        <article data-category="pembinaan" class="program-card rounded-2xl border border-navy/10 bg-white p-6 shadow-card">
+        <article data-category="pembinaan" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
           <div class="flex items-center justify-between">
             <span class="rounded-lg bg-rose-100 px-3 py-1 text-xs font-bold text-rose-900">Pembinaan &amp; Supervisi</span>
             <span class="text-xs font-semibold text-navy/60">Pendampingan Kasus</span>
@@ -863,7 +1024,7 @@
         </article>
 
         <!-- Card 4 -->
-        <article data-category="pembinaan" class="program-card rounded-2xl border border-navy/10 bg-white p-6 shadow-card">
+        <article data-category="pembinaan" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
           <div class="flex items-center justify-between">
             <span class="rounded-lg bg-rose-100 px-3 py-1 text-xs font-bold text-rose-900">Pembinaan &amp; Supervisi</span>
             <span class="text-xs font-semibold text-navy/60">Kemandirian Diri</span>
@@ -875,7 +1036,7 @@
         </article>
 
         <!-- Card 5 -->
-        <article data-category="edukasi" class="program-card rounded-2xl border border-navy/10 bg-white p-6 shadow-card">
+        <article data-category="edukasi" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
           <div class="flex items-center justify-between">
             <span class="rounded-lg bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900">Edukasi &amp; Rujukan</span>
             <span class="text-xs font-semibold text-navy/60">Preventif</span>
@@ -887,7 +1048,7 @@
         </article>
 
         <!-- Card 6 -->
-        <article data-category="edukasi" class="program-card rounded-2xl border border-navy/10 bg-white p-6 shadow-card">
+        <article data-category="edukasi" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
           <div class="flex items-center justify-between">
             <span class="rounded-lg bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900">Edukasi &amp; Rujukan</span>
             <span class="text-xs font-semibold text-navy/60">Protokol Aman</span>
@@ -929,6 +1090,72 @@
             <h3 class="mt-2 font-bold text-ivory">Pembinaan Lanjutan</h3>
             <p class="mt-1.5 text-sm text-ivory/75">Evaluasi berkala, penguatan kapasitas tematik, dan pengayaan materi lanjutan.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION BARU: PENGUMUMAN HASIL SELEKSI UPPKS                          -->
+    <!-- ===================================================================== -->
+    <section id="pengumuman-seleksi" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="rounded-3xl bg-white/85 backdrop-blur-[2px] border border-gray-200 p-8 sm:p-12 shadow-card" data-aos="fade-up">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-gray-100 pb-8">
+          <div>
+            <span class="bg-gold/20 text-navy text-xs font-extrabold px-4 py-1.5 rounded-full border border-gold/50 inline-block">
+              📢 Informasi Resmi Anggota Baru
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-3">
+              Pengumuman Hasil Seleksi UPPKS
+            </h2>
+            <p class="text-gray-600 text-sm sm:text-base mt-2 max-w-2xl">
+              Daftar nama peserta yang dinyatakan lolos seleksi administrasi dan wawancara UPPKS SMAS Al-Fityan School Medan.
+            </p>
+          </div>
+          <div class="text-xs font-semibold text-navy/70 bg-navy-soft px-4 py-2.5 rounded-xl border border-navy/10">
+            Status: <span id="seleksi-status-badge" class="text-navy font-extrabold">Siap Diperbarui Pengurus</span>
+          </div>
+        </div>
+
+        <!-- Pencarian & Filter Bidang -->
+        <div class="mt-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="relative flex-1 max-w-md">
+            <i class="fa-solid fa-magnifying-glass text-gray-400 absolute left-4 top-1/2 -translate-y-1/2 text-sm"></i>
+            <input
+              type="text"
+              id="cari-peserta-seleksi"
+              placeholder="Cari nama atau kelas (contoh: X, XI, Aisyah)..."
+              class="w-full rounded-xl border border-gray-200 bg-gray-50/80 pl-10 pr-4 py-2.5 text-sm text-navy focus:border-gold focus:bg-white focus:outline-none"
+            />
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter bidang pengumuman seleksi">
+            <button type="button" data-seleksi-filter="all" class="seleksi-tab tab-btn active rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition">
+              Semua Bidang
+            </button>
+            <button type="button" data-seleksi-filter="Media" class="seleksi-tab tab-btn rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition">
+              Media
+            </button>
+            <button type="button" data-seleksi-filter="Humas" class="seleksi-tab tab-btn rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition">
+              Humas
+            </button>
+            <button type="button" data-seleksi-filter="Pelatihan & Pembinaan" class="seleksi-tab tab-btn rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition">
+              Pelatihan &amp; Pembinaan
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid Daftar Hasil Seleksi -->
+        <div id="seleksi-list-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+        <!-- Catatan Langkah Selanjutnya -->
+        <div class="mt-8 rounded-2xl bg-navy-soft/80 border border-navy/10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="text-xs sm:text-sm text-navy/85 leading-relaxed">
+            <strong class="text-navy">Catatan Orientasi:</strong> Peserta yang tercantum di atas diharapkan memantau informasi orientasi anggota baru dan konfirmasi melalui kanal resmi pembina/pengurus UPPKS.
+          </div>
+          <a href="https://forms.gle/MYV9UsqKePXuBCHD7" target="_blank" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-xs font-bold text-gold hover:bg-navy-light transition">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>Form Pendaftaran</span>
+          </a>
         </div>
       </div>
     </section>
@@ -992,14 +1219,14 @@
             <i id="icon-3" class="fa-solid fa-chevron-down text-gold-dark transition-transform duration-300"></i>
           </button>
           <div id="content-3" class="hidden p-5 text-gray-600 text-sm leading-relaxed bg-gray-50/50 border-t border-gray-100">
-            Alurnya sangat mudah: 1) Isi formulir pendaftaran online via Google Form, 2) Ikuti seleksi wawancara singkat sesuai bidang pilihanmu, 3) Pengumuman kelulusan dan orientasi anggota baru!
+            Alurnya sangat mudah: 1) Isi formulir pendaftaran online via Google Form, 2) Ikuti seleksi wawancara singkat sesuai bidang pilihanmu, 3) Cek hasil seleksi di halaman pengumuman &amp; ikuti orientasi anggota baru!
           </div>
         </div>
       </div>
     </section>
 
     <!-- Open Recruitment Section (Pendaftaran via Google Form Resmi) -->
-    <section id="pendaftaran" class="py-20 bg-white border-t border-gray-200 px-4 sm:px-6 lg:px-8">
+    <section id="pendaftaran" class="py-20 bg-white/75 backdrop-blur-[2px] border-t border-gray-200 px-4 sm:px-6 lg:px-8">
       <div class="max-w-4xl mx-auto text-center space-y-6" data-aos="zoom-in" data-aos-duration="800">
         <span class="bg-gold/20 text-navy text-xs font-extrabold px-4 py-1.5 rounded-full border border-gold/50 inline-block">
           🚀 Open Recruitment 2027 / 2028
@@ -1025,6 +1252,35 @@
         <p class="text-xs text-gray-400 pt-2">© 2026 UPPKS SMAS Al-Fityan School Medan. All Rights Reserved.</p>
       </div>
     </footer>
+  </div>
+
+  <!-- TOMBOL PINTASAN CEPAT (QUICK JUMP) -->
+  <div id="quick-jump-fab" class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5 opacity-0 pointer-events-none translate-y-3">
+    <a
+      href="#temancerita"
+      class="inline-flex items-center gap-2 rounded-full bg-navy text-gold border border-gold/40 px-4 py-2.5 text-xs font-extrabold shadow-lg hover:bg-navy-light transition"
+      title="Loncat ke Teman Cerita"
+    >
+      <i class="fa-solid fa-comments"></i>
+      <span>Teman Cerita</span>
+    </a>
+    <a
+      href="#pengumuman-seleksi"
+      class="inline-flex items-center gap-2 rounded-full bg-white text-navy border border-gray-200 px-4 py-2 text-xs font-bold shadow-md hover:border-gold transition"
+      title="Loncat ke Pengumuman Seleksi"
+    >
+      <i class="fa-solid fa-bullhorn text-gold-dark"></i>
+      <span>Pengumuman</span>
+    </a>
+    <button
+      type="button"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      class="w-10 h-10 rounded-full bg-gold text-navy shadow-lg hover:bg-gold-light transition flex items-center justify-center font-bold"
+      aria-label="Kembali ke atas halaman"
+      title="Kembali ke atas"
+    >
+      <i class="fa-solid fa-arrow-up text-sm"></i>
+    </button>
   </div>
 
   <!-- Scripts -->
@@ -1129,6 +1385,88 @@
       showSlide(currentSlideIndex);
     }
 
+    // Latar berbeda tiap bagian: dibangun lalu berganti saat scroll
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const rb = $('th-ribbon'), bk = $('th-bokeh'), stz = $('th-stars');
+      if (!rb || !bk || !stz) return;
+      const paths = [
+        'M-80,180 C260,20 560,420 900,240 S1380,120 1540,300',
+        'M-80,380 C240,260 600,640 940,440 S1400,320 1540,520',
+        'M-80,600 C300,460 560,820 920,640 S1360,520 1540,700',
+        'M-80,780 C260,680 620,960 960,820 S1400,700 1540,860'];
+      rb.innerHTML = '<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="rbGrad" x1="0" x2="1">' +
+        '<stop offset="0" stop-color="#e5b84b" stop-opacity="0"/><stop offset=".5" stop-color="#cfa334"/><stop offset="1" stop-color="#fff0b8" stop-opacity="0"/></linearGradient></defs>' +
+        paths.map((d, i) => '<path class="rb-base" d="' + d + '"/><path class="rb-flow" d="' + d + '" style="animation-delay:-' + (i * 2.3) + 's;animation-duration:' + (8 + i * 1.7) + 's"/>').join('') + '</svg>';
+      const cols = ['rgba(229,170,110,.30)', 'rgba(250,208,90,.28)', 'rgba(240,160,150,.24)', 'rgba(255,225,170,.34)'];
+      const mob = window.innerWidth < 640;
+      for (let i = 0; i < (mob ? 8 : 14); i++) {
+        const d = document.createElement('i'); d.className = 'bk';
+        const sz = 8 + Math.random() * 20;
+        d.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + sz + 'vmin;height:' + sz + 'vmin;background:radial-gradient(circle,' + cols[i % 4] + ',rgba(255,255,255,0) 70%);' +
+          '--dx:' + ((Math.random() - .5) * 20) + 'vw;animation-duration:' + (22 + Math.random() * 22) + 's;animation-delay:-' + (Math.random() * 40) + 's';
+        bk.appendChild(d);
+      }
+      for (let i = 0; i < (mob ? 18 : 36); i++) {
+        const t = document.createElement('i'); t.className = 'st';
+        const sz = 6 + Math.random() * 12;
+        t.style.cssText = 'left:' + (Math.random() * 100) + '%;top:' + (Math.random() * 100) + '%;width:' + sz + 'px;height:' + sz + 'px;' +
+          'animation-duration:' + (3 + Math.random() * 5) + 's;animation-delay:-' + (Math.random() * 8) + 's';
+        stz.appendChild(t);
+      }
+      const map = {
+        'menu-layanan': 1,
+        'edukasi': 2,
+        'about': 3,
+        'katalog-program': 4,
+        'alur-pembinaan': 5,
+        'pengumuman-seleksi': 8,
+        'temancerita': 6,
+        'qna': 7,
+        'pendaftaran': 8
+      };
+      const themes = document.querySelectorAll('#site-bg .theme');
+      function setTheme(n) { themes.forEach((t) => t.classList.toggle('on', t.dataset.theme === String(n))); }
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => { if (e.isIntersecting && map[e.target.id]) setTheme(map[e.target.id]); });
+      }, { rootMargin: '-50% 0px -50% 0px' });
+      Object.keys(map).forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    })();
+
+    // Debu emas di latar seluruh halaman
+    (function () {
+      const bg = document.getElementById('site-bg');
+      if (!bg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const count = window.innerWidth < 640 ? 12 : 24;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('i');
+        p.className = 'sb-dust';
+        const size = 2 + Math.random() * 3;
+        p.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + size + 'px;height:' + size + 'px;' +
+          '--dx:' + ((Math.random() - 0.5) * 160) + 'px;' +
+          'animation-duration:' + (14 + Math.random() * 14) + 's;' +
+          'animation-delay:-' + (Math.random() * 28) + 's;';
+        bg.appendChild(p);
+      }
+    })();
+
+    // Debu emas melayang di hero
+    (function () {
+      const fx = document.getElementById('hero-fx');
+      if (!fx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const count = window.innerWidth < 640 ? 14 : 26;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('i');
+        p.className = 'fx-dust';
+        const size = 2 + Math.random() * 3;
+        p.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + size + 'px;height:' + size + 'px;' +
+          '--dx:' + ((Math.random() - 0.5) * 120) + 'px;' +
+          'animation-duration:' + (10 + Math.random() * 12) + 's;' +
+          'animation-delay:-' + (Math.random() * 20) + 's;';
+        fx.appendChild(p);
+      }
+    })();
+
     setInterval(nextSlide, 5500);
 
     function toggleQna(id) {
@@ -1158,6 +1496,122 @@
         });
       });
     });
+
+    /* Data & Logika Pengumuman Hasil Seleksi UPPKS */
+    const pengumumanSeleksi = [
+      {
+        nama: 'Contoh Peserta 1',
+        kelas: 'X SMA',
+        bidang: 'Media',
+        gelombang: 'Periode 2027/2028',
+        catatan: 'Diterima • Menunggu info orientasi anggota baru.'
+      },
+      {
+        nama: 'Contoh Peserta 2',
+        kelas: 'X SMA',
+        bidang: 'Humas',
+        gelombang: 'Periode 2027/2028',
+        catatan: 'Diterima • Menunggu info orientasi anggota baru.'
+      },
+      {
+        nama: 'Contoh Peserta 3',
+        kelas: 'XI SMA',
+        bidang: 'Pelatihan & Pembinaan',
+        gelombang: 'Periode 2027/2028',
+        catatan: 'Diterima • Menunggu info orientasi anggota baru.'
+      }
+    ];
+
+    (function () {
+      const listGrid = document.getElementById('seleksi-list-grid');
+      const searchInput = document.getElementById('cari-peserta-seleksi');
+      const seleksiTabs = document.querySelectorAll('.seleksi-tab');
+      const statusBadge = document.getElementById('seleksi-status-badge');
+
+      if (!listGrid) return;
+
+      let activeBidang = 'all';
+
+      if (statusBadge) {
+        statusBadge.textContent = pengumumanSeleksi.length > 0
+          ? `${pengumumanSeleksi.length} Nama Terdaftar`
+          : 'Menunggu Rilis Hasil Seleksi';
+      }
+
+      function renderSeleksi() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+        const filtered = pengumumanSeleksi.filter((item) => {
+          const matchBidang = activeBidang === 'all' || item.bidang === activeBidang;
+          const matchQuery =
+            !query ||
+            item.nama.toLowerCase().includes(query) ||
+            item.kelas.toLowerCase().includes(query) ||
+            item.bidang.toLowerCase().includes(query);
+          return matchBidang && matchQuery;
+        });
+
+        if (filtered.length === 0) {
+          listGrid.innerHTML = `
+            <div class="col-span-full rounded-2xl border border-dashed border-gray-300 bg-gray-50/70 p-8 text-center">
+              <p class="text-sm font-bold text-navy">Nama atau kata kunci tidak ditemukan pada daftar hasil seleksi.</p>
+              <p class="text-xs text-gray-500 mt-1">Pastikan ejaan nama sudah sesuai atau periksa kembali pembaruan pengumuman resmi UPPKS.</p>
+            </div>
+          `;
+          return;
+        }
+
+        listGrid.innerHTML = filtered
+          .map(
+            (item) => `
+            <article class="rounded-2xl border border-navy/10 bg-navy-soft/35 p-5 shadow-2xs transition hover:border-gold">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-lg bg-navy px-3 py-1 text-[11px] font-bold text-gold">${item.bidang}</span>
+                <span class="text-xs font-semibold text-navy/65">${item.kelas}</span>
+              </div>
+              <h3 class="mt-3 text-lg font-extrabold text-navy">${item.nama}</h3>
+              <p class="text-xs font-semibold text-gold-dark mt-0.5">${item.gelombang}</p>
+              <p class="mt-3 text-xs text-gray-600 leading-relaxed border-t border-navy/10 pt-2.5">${item.catatan}</p>
+            </article>
+          `
+          )
+          .join('');
+      }
+
+      seleksiTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeBidang = tab.getAttribute('data-seleksi-filter');
+          seleksiTabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          renderSeleksi();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', renderSeleksi);
+      }
+
+      renderSeleksi();
+    })();
+
+    /* Tampilkan Tombol Pintasan Cepat saat Halaman Di-scroll */
+    (function () {
+      const fab = document.getElementById('quick-jump-fab');
+      if (!fab) return;
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 360) {
+          fab.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+          fab.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+        } else {
+          fab.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+          fab.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+        }
+      });
+    })();
   </script>
 </body>
 </html>
+```[cite: 10]
+
+Tinggal sesuaikan array `pengumumanSeleksi` dengan nama peserta asli dan *upload* `index.html` ke *branch* `main` di GitHub kamu[cite: 10].
