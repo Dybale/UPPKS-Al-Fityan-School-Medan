@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Naskh+Arabic:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -23,7 +23,7 @@
           fontFamily: {
             display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
             serif: ['"Playfair Display"', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Naskh Arabic"', 'system-ui', 'sans-serif'],
           },
           colors: {
             royal: {
@@ -74,7 +74,60 @@
       overflow-x: hidden;
       background-color: #f8f6f0;
       color: #0b1628;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Naskh Arabic', system-ui, sans-serif;
+    }
+
+    body.lang-ar {
+      font-family: 'Noto Naskh Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    /* Header adaptif per bahasa (ID / EN / AR) */
+    .site-header {
+      transition: all 0.25s ease;
+    }
+
+    .site-nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .site-nav-desktop a,
+    .site-nav-desktop button {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 1280px) {
+      .site-nav-desktop {
+        gap: 1rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    html[lang="en"] .site-nav-desktop {
+      gap: 0.45rem;
+      font-size: 0.8rem;
+    }
+    @media (min-width: 1280px) {
+      html[lang="en"] .site-nav-desktop {
+        gap: 0.85rem;
+        font-size: 0.85rem;
+      }
+    }
+
+    html[lang="ar"] .site-nav-desktop {
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    @media (min-width: 1280px) {
+      html[lang="ar"] .site-nav-desktop {
+        gap: 0.85rem;
+        font-size: 0.92rem;
+      }
     }
 
     /* Splash Screen Animasi Pembuka Logo UPPKS */
@@ -346,6 +399,12 @@
       box-shadow: 0 6px 18px -4px rgba(11, 22, 40, 0.28);
     }
 
+    .lang-pill.active {
+      background-color: #04153B;
+      color: #FAD05A;
+      border-color: #04153B;
+    }
+
     /* ===== LATAR HERO BERGERAK (PREMIUM) ===== */
     .hero-fx { position: absolute; inset: 0; z-index: 15; pointer-events: none; overflow: hidden; }
     .fx-blob { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; mix-blend-mode: screen; will-change: transform; }
@@ -411,7 +470,6 @@
     .theme.on { opacity: 1; }
     .theme:not(.on) * { animation-play-state: paused !important; }
     .t1 { background: linear-gradient(180deg, #f8f6f0 0%, #f2eee2 100%); }
-    /* 2. Gelombang mutiara */
     .t2 { background: linear-gradient(180deg, #f6f9ff 0%, #e6eefb 100%); }
     .wv { position: absolute; left: 0; width: 200%; will-change: transform; }
     .wv svg { display: block; width: 100%; height: 100%; }
@@ -419,7 +477,6 @@
     .wv2 { bottom: 4vh; height: 30vh; animation: wavMove 32s linear infinite reverse; }
     .wv3 { bottom: -2vh; height: 26vh; animation: wavMove 15s linear infinite; }
     @keyframes wavMove { to { transform: translateX(-50%); } }
-    /* 3. Cincin kerajaan */
     .t3 { background: radial-gradient(ellipse at 70% 40%, #fffaf0 0%, #f6efdc 100%); }
     .rg { position: absolute; left: 68%; top: 46%; border-radius: 50%; transform: translate(-50%,-50%); border: 1.5px solid rgba(207,163,52,.38); }
     .rg1 { width: 52vmin; height: 52vmin; animation: rgSpin 60s linear infinite; border-style: solid; }
@@ -428,7 +485,6 @@
     .rg4 { width: 128vmin; height: 128vmin; border-style: solid; border-color: rgba(11,36,94,.12); animation: rgSpin 150s linear infinite reverse; }
     .rg5 { left: 14%; top: 82%; width: 60vmin; height: 60vmin; border-style: dashed; border-color: rgba(207,163,52,.28); animation: rgSpin 80s linear infinite; }
     @keyframes rgSpin { to { transform: translate(-50%,-50%) rotate(360deg); } }
-    /* 4. Kisi emas + sorot cahaya */
     .t4 { background: linear-gradient(135deg, #fbf8ef 0%, #f3ecd6 100%); }
     .lt { position: absolute; inset: -60px; background-image:
       linear-gradient(45deg, rgba(207,163,52,.13) 1px, transparent 1px),
@@ -438,17 +494,14 @@
     .sp { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; left: -10vmax; top: -10vmax;
       background: radial-gradient(circle, rgba(255,244,200,.85), rgba(255,244,200,0) 60%); animation: spMove 26s ease-in-out infinite; }
     @keyframes spMove { 0%,100% { transform: translate(0,0); } 33% { transform: translate(70vw,12vh); } 66% { transform: translate(30vw,60vh); } }
-    /* 5. Pita emas mengalir */
     .t5 { background: linear-gradient(180deg, #f9f7f1 0%, #f4efe3 100%); }
     .t5 svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .rb-base { fill: none; stroke: rgba(207,163,52,.22); stroke-width: 1.5; }
     .rb-flow { fill: none; stroke: url(#rbGrad); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 260 1500; animation: rbFlow 9s linear infinite; }
     @keyframes rbFlow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1760; } }
-    /* 6. Bokeh rose-gold */
     .t6 { background: linear-gradient(180deg, #fcf6ef 0%, #f7e9dd 100%); }
     .bk { position: absolute; bottom: -20vmin; border-radius: 50%; animation: bkRise linear infinite; }
     @keyframes bkRise { 0% { transform: translate(0,0) scale(.8); opacity: 0; } 15% { opacity: 1; } 85% { opacity: .8; } 100% { transform: translate(var(--dx), -125vh) scale(1.15); opacity: 0; } }
-    /* 7. Kabut lavender + bintang */
     .t7 { background: linear-gradient(180deg, #f3f5fc 0%, #e6eaf7 100%); }
     .ms { position: absolute; width: 60vmax; height: 40vmax; border-radius: 50%; }
     .ms1 { left: -15vmax; top: 5vh; background: radial-gradient(circle, rgba(120,140,230,.22), transparent 65%); animation: mistA 30s ease-in-out infinite; }
@@ -458,7 +511,6 @@
     .st { position: absolute; background: #d9a92f; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
       opacity: 0; animation: twk ease-in-out infinite; }
     @keyframes twk { 0%,100% { opacity: 0; transform: scale(.4) rotate(0deg); } 50% { opacity: .9; transform: scale(1) rotate(45deg); } }
-    /* 8. Cahaya fajar */
     .t8 { background: linear-gradient(0deg, #fbe9b8 0%, #fff7e3 55%, #fffdf6 100%); }
     .ry { position: absolute; left: 50%; bottom: -70vmax; width: 140vmax; height: 140vmax; margin-left: -70vmax; border-radius: 50%;
       background: repeating-conic-gradient(from 0deg, rgba(250,208,90,.30) 0deg 5deg, transparent 5deg 16deg);
@@ -470,16 +522,27 @@
     @keyframes rayPulse { 0%,100% { opacity: .6; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.06); } }
     @media (prefers-reduced-motion: reduce) { .wv, .rg, .lt, .sp, .rb-flow, .bk, .ms, .st, .ry, .ry-glow { animation: none !important; } }
 
-    /* Tombol Pintasan Cepat (Quick Jump) */
+    /* Tombol Pintasan Cepat & Kontrol Musik Expandable */
     #quick-jump-fab {
       transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    #music-dock-panel {
+      transform-origin: right center;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .music-group.is-open #music-dock-panel,
+    .music-group:hover #music-dock-panel {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
     }
   </style>
 </head>
 <body class="antialiased selection:bg-gold selection:text-navy">
 
-  <!-- LATAR BERGERAK (tampil di belakang semua bagian di bawah hero sampai footer).
-       Opsional: taruh file video "bg-video.mp4" di folder yang sama dengan index.html, otomatis diputar loop. -->
+  <!-- LATAR BERGERAK -->
   <div class="site-bg" id="site-bg">
     <div class="theme t1 on" data-theme="1"><div class="sb-blob sb-1"></div><div class="sb-blob sb-2"></div><div class="sb-blob sb-3"></div><div class="sb-sheen"></div></div>
     <div class="theme t2" data-theme="2"><div class="wv wv2"><svg viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="M0,160 C240,60 480,260 720,160 C960,60 1200,260 1440,160 C1680,60 1920,260 2160,160 C2400,60 2640,260 2880,160 V320 H0 Z" fill="rgba(229,184,75,.16)"/></svg></div><div class="wv wv1"><svg viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="M0,160 C240,60 480,260 720,160 C960,60 1200,260 1440,160 C1680,60 1920,260 2160,160 C2400,60 2640,260 2880,160 V320 H0 Z" fill="rgba(60,110,220,.16)"/></svg></div><div class="wv wv3"><svg viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="M0,160 C240,60 480,260 720,160 C960,60 1200,260 1440,160 C1680,60 1920,260 2160,160 C2400,60 2640,260 2880,160 V320 H0 Z" fill="rgba(110,160,245,.18)"/></svg></div></div>
@@ -495,7 +558,7 @@
 
   <!-- ANIMASI PEMBUKA LOGO UPPKS (SPLASH SCREEN) -->
   <div id="uppks-splash" role="dialog" aria-label="Animasi Pembuka Logo UPPKS">
-    <button type="button" id="splash-skip-btn" class="splash-skip-btn">
+    <button type="button" id="splash-skip-btn" class="splash-skip-btn" data-i18n="splash_skip">
       Lewati →
     </button>
 
@@ -514,7 +577,7 @@
       <div class="splash-title-group">
         <div class="splash-brand-code">UPPKS</div>
         <div class="splash-divider"></div>
-        <div class="splash-brand-sub">Unit Pelatihan dan Pembinaan Konselor Sebaya • SMAS Al-Fityan School Medan</div>
+        <div class="splash-brand-sub" data-i18n="splash_sub">Unit Pelatihan dan Pembinaan Konselor Sebaya • SMAS Al-Fityan School Medan</div>
         <div class="mx-auto splash-progress-track">
           <div class="splash-progress-bar"></div>
         </div>
@@ -524,738 +587,835 @@
 
   <!-- HALAMAN UTAMA APLIKASI -->
   <div id="app-shell">
-    <!-- Header / Navbar Modern Sticky -->
-    <header class="bg-white/95 backdrop-blur-md text-navy sticky top-0 z-50 border-b border-gray-200 shadow-sm transition-all duration-300">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <!-- Header / Navbar Modern Sticky Sitasioner -->
+    <header id="main-header" dir="ltr" class="site-header bg-white/95 backdrop-blur-md text-navy sticky top-0 z-50 border-b border-gray-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
 
-        <!-- Logo Ganda -->
-        <a href="#beranda" class="flex items-center space-x-3 group">
-          <div class="flex items-center space-x-2.5 bg-navy/5 px-3.5 py-1.5 rounded-full border border-navy/10 group-hover:border-gold transition duration-300">
-            <div class="w-9 h-9 rounded-full overflow-hidden bg-white flex items-center justify-center border border-gold shadow-sm p-0.5">
+        <!-- Logo Ganda (Tetap UPPKS & SMAS Al-Fityan School Medan) -->
+        <a href="#beranda" dir="ltr" class="flex items-center group shrink-0">
+          <div class="flex items-center gap-2 bg-navy/5 px-3 py-1.5 rounded-full border border-navy/10 group-hover:border-gold transition duration-300">
+            <div class="w-8 h-8 rounded-full overflow-hidden bg-white flex items-center justify-center border border-gold shadow-sm p-0.5 shrink-0">
               <img src="images (1).png" alt="Logo Al-Fityan" class="w-full h-full object-contain rounded-full">
             </div>
             <span class="text-navy/30 font-light">|</span>
-            <div class="w-9 h-9 rounded-full overflow-hidden bg-navy-dark flex items-center justify-center border border-gold shadow-sm">
+            <div class="w-8 h-8 rounded-full overflow-hidden bg-navy-dark flex items-center justify-center border border-gold shadow-sm shrink-0">
               <img src="logo uppks hd.png" alt="Logo UPPKS" class="w-full h-full object-cover rounded-full">
             </div>
-            <div class="pl-1">
+            <div class="ps-1 whitespace-nowrap">
               <span class="font-extrabold text-navy tracking-wider text-xs sm:text-sm block leading-none">UPPKS</span>
-              <span class="text-[10px] text-gray-500 font-medium tracking-tight">Al-Fityan Medan</span>
+              <span class="text-[10px] text-gray-500 font-medium tracking-tight">SMAS Al-Fityan School Medan</span>
             </div>
           </div>
         </a>
 
-        <!-- Navigasi Desktop -->
-        <nav class="hidden lg:flex items-center space-x-5 text-sm font-semibold text-gray-600">
-          <a href="#beranda" class="hover:text-navy transition">Beranda</a>
-          <a href="#edukasi" class="text-navy font-bold flex items-center gap-1.5 hover:text-gold-dark transition">
-            <span class="w-2 h-2 rounded-full bg-gold"></span>
-            <span>Ruang Edukasi</span>
+        <!-- Navigasi Desktop Sitasioner -->
+        <nav class="site-nav-desktop hidden lg:flex text-gray-600">
+          <a href="#beranda" class="hover:text-navy transition py-1" data-i18n="nav_home">Beranda</a>
+          <a href="#edukasi" class="text-navy font-bold inline-flex items-center gap-1.5 hover:text-gold-dark transition py-1">
+            <span class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
+            <span data-i18n="nav_edu">Ruang Edukasi</span>
           </a>
-          <a href="#about" class="hover:text-navy transition">Profil &amp; Modul</a>
-          <a href="#pengumuman-seleksi" class="hover:text-navy transition">Pengumuman</a>
-          <a href="#temancerita" class="hover:text-navy transition">Teman Cerita</a>
-          <a href="#qna" class="hover:text-navy transition">QnA</a>
+          <a href="#about" class="hover:text-navy transition py-1" data-i18n="nav_about">Profil &amp; Modul</a>
+          <a href="#pengumuman-seleksi" class="hover:text-navy transition py-1" data-i18n="nav_ann">Pengumuman</a>
+          <a href="#temancerita" class="hover:text-navy transition py-1">Teman Cerita</a>
+          <a href="#qna" class="hover:text-navy transition py-1">QnA</a>
+
+          <!-- Dropdown / Pilihan Bahasa (Indo, Arab, Eng) -->
+          <div class="relative" id="lang-dropdown-wrap">
+            <button
+              type="button"
+              id="btn-lang-menu"
+              class="inline-flex items-center gap-1.5 rounded-full border border-navy/20 bg-navy/5 px-3 py-1.5 text-xs font-extrabold text-navy hover:border-gold hover:bg-gold/15 transition"
+              aria-expanded="false"
+              aria-label="Pilih Bahasa"
+            >
+              <i class="fa-solid fa-globe text-gold-dark"></i>
+              <span id="current-lang-label">ID</span>
+              <i class="fa-solid fa-chevron-down text-[10px]"></i>
+            </button>
+            <div
+              id="lang-dropdown-menu"
+              class="hidden absolute end-0 mt-2 w-44 rounded-2xl bg-white border border-gray-200 shadow-xl py-1.5 z-50"
+            >
+              <button type="button" data-set-lang="id" class="lang-option w-full px-4 py-2 text-start text-xs font-bold text-navy hover:bg-navy-soft flex items-center justify-between">
+                <span>Bahasa Indonesia</span>
+                <span class="text-[10px] text-gold-dark">ID</span>
+              </button>
+              <button type="button" data-set-lang="en" class="lang-option w-full px-4 py-2 text-start text-xs font-bold text-navy hover:bg-navy-soft flex items-center justify-between">
+                <span>English</span>
+                <span class="text-[10px] text-gold-dark">EN</span>
+              </button>
+              <button type="button" data-set-lang="ar" class="lang-option w-full px-4 py-2 text-start text-xs font-bold text-navy hover:bg-navy-soft flex items-center justify-between">
+                <span>العربية</span>
+                <span class="text-[10px] text-gold-dark">AR</span>
+              </button>
+            </div>
+          </div>
+
           <button
             type="button"
             id="btn-replay-splash"
-            class="rounded-lg border border-navy/15 bg-white px-3 py-1.5 text-xs font-semibold text-navy hover:border-gold hover:bg-gold/10 transition inline-flex items-center gap-1"
+            class="rounded-lg border border-navy/15 bg-white px-2.5 py-1.5 text-xs font-semibold text-navy hover:border-gold hover:bg-gold/10 transition inline-flex items-center gap-1"
             title="Putar ulang animasi pembuka"
           >
             <span>↻</span>
             <span>Logo</span>
           </button>
-          <a href="https://forms.gle/MYV9UsqKePXuBCHD7" target="_blank" class="bg-navy text-gold px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider hover:bg-navy-light transition shadow-md">
+
+          <a href="https://forms.gle/MYV9UsqKePXuBCHD7" target="_blank" class="bg-navy text-gold px-4 py-2 rounded-full font-bold text-xs tracking-wide hover:bg-navy-light transition shadow-md" data-i18n="nav_cta">
             Daftar Sekarang
           </a>
         </nav>
 
         <!-- Tombol Menu Mobile -->
-        <button onclick="toggleMobileMenu()" class="lg:hidden text-navy text-2xl focus:outline-none p-2" aria-label="Buka menu navigasi">
-          <i class="fa-solid fa-bars-staggered"></i>
-        </button>
+        <div class="flex items-center gap-2 lg:hidden shrink-0">
+          <div class="flex items-center rounded-full border border-navy/15 bg-navy/5 p-0.5 text-[11px] font-extrabold">
+            <button type="button" data-set-lang="id" class="lang-pill active px-2.5 py-1 rounded-full">ID</button>
+            <button type="button" data-set-lang="en" class="lang-pill px-2.5 py-1 rounded-full">EN</button>
+            <button type="button" data-set-lang="ar" class="lang-pill px-2.5 py-1 rounded-full">AR</button>
+          </div>
+          <button onclick="toggleMobileMenu()" class="text-navy text-2xl focus:outline-none p-2" aria-label="Buka menu navigasi">
+            <i class="fa-solid fa-bars-staggered"></i>
+          </button>
+        </div>
       </div>
 
       <!-- Dropdown Mobile Menu -->
       <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-gray-200 px-6 py-5 space-y-3 text-sm font-semibold shadow-lg">
-        <a href="#beranda" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-navy py-1.5">Beranda</a>
+        <a href="#beranda" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-navy py-1.5" data-i18n="nav_home">Beranda</a>
         <a href="#edukasi" onclick="toggleMobileMenu()" class="block text-navy font-bold py-1.5 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-gold"></span> Ruang Edukasi
+          <span class="w-2 h-2 rounded-full bg-gold"></span> <span data-i18n="nav_edu">Ruang Edukasi</span>
         </a>
-        <a href="#about" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-navy py-1.5">Profil &amp; Modul Pembinaan</a>
-        <a href="#pengumuman-seleksi" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-navy py-1.5">Pengumuman Seleksi</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-navy py-1.5" data-i18n="nav_about_mobile">Profil &amp; Modul Pembinaan</a>
+        <a href="#pengumuman-seleksi" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-navy py-1.5" data-i18n="nav_ann_mobile">Pengumuman Seleksi</a>
         <a href="#temancerita" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-navy py-1.5">Teman Cerita</a>
         <a href="#qna" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-navy py-1.5">QnA</a>
-        <a href="https://forms.gle/MYV9UsqKePXuBCHD7" target="_blank" class="block text-center bg-navy text-gold py-3 rounded-xl font-bold mt-2 shadow">
+        <a href="https://forms.gle/MYV9UsqKePXuBCHD7" target="_blank" class="block text-center bg-navy text-gold py-3 rounded-xl font-bold mt-2 shadow" data-i18n="nav_cta_mobile">
           Daftar Anggota Baru (Google Form)
         </a>
       </div>
     </header>
 
-    <!-- Hero Section Terstruktur & Elegan -->
-    <section id="beranda" class="relative text-white py-28 px-4 text-center overflow-hidden min-h-[640px] flex flex-col items-center justify-center">
-      <!-- 4 Foto Background Slider -->
-      <img src="WhatsApp Image 2026-12-06 at 00.16.58.jpeg" class="slide-bg active" alt="Kegiatan UPPKS 1">
-      <img src="WhatsApp Image 2026-12-06 at 00.26.02.jpeg" class="slide-bg" alt="Kegiatan UPPKS 2">
-      <img src="WhatsApp Image 2026-12-06 at 00.26.03.jpeg" class="slide-bg" alt="Kegiatan UPPKS 3">
-      <img src="WhatsApp Image 2026-12-06 at 00.26.05.jpeg" class="slide-bg" alt="Kegiatan UPPKS 4">
+    <!-- Konten yang Diterjemahkan -->
+    <main id="translatable-content">
+      <!-- Hero Section Terstruktur & Elegan -->
+      <section id="beranda" class="relative text-white py-28 px-4 text-center overflow-hidden min-h-[640px] flex flex-col items-center justify-center">
+        <!-- 4 Foto Background Slider -->
+        <img src="WhatsApp Image 2026-12-06 at 00.16.58.jpeg" class="slide-bg active" alt="Kegiatan UPPKS 1">
+        <img src="WhatsApp Image 2026-12-06 at 00.26.02.jpeg" class="slide-bg" alt="Kegiatan UPPKS 2">
+        <img src="WhatsApp Image 2026-12-06 at 00.26.03.jpeg" class="slide-bg" alt="Kegiatan UPPKS 3">
+        <img src="WhatsApp Image 2026-12-06 at 00.26.05.jpeg" class="slide-bg" alt="Kegiatan UPPKS 4">
 
-      <!-- Overlay Royal Navy -->
-      <div class="absolute inset-0 bg-gradient-to-b from-navy-dark/90 via-navy/85 to-navy-dark/95 z-10"></div>
+        <!-- Overlay Royal Navy -->
+        <div class="absolute inset-0 bg-gradient-to-b from-navy-dark/90 via-navy/85 to-navy-dark/95 z-10"></div>
 
-      <!-- Efek Latar Bergerak: cahaya, kilau, debu emas -->
-      <div class="hero-fx" id="hero-fx" aria-hidden="true">
-        <div class="fx-blob gold"></div>
-        <div class="fx-blob blue"></div>
-        <div class="fx-sweep"></div>
-        <div class="fx-vignette"></div>
-      </div>
-
-      <!-- Konten Utama Hero -->
-      <div class="max-w-4xl mx-auto space-y-6 relative z-20 my-auto" data-aos="fade-up" data-aos-duration="900">
-        <span class="bg-gold/15 text-gold-light text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full border border-gold/40 inline-block backdrop-blur-sm">
-          ✨ Unit Pelatihan dan Pembinaan Konselor Sebaya • Since 2022
-        </span>
-        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
-          UPPKS <span class="gold-shimmer-text">SMAS Al-Fityan School Medan</span>
-        </h1>
-        <p class="text-base sm:text-lg text-gray-200 max-w-2xl mx-auto leading-relaxed font-normal">
-          Membangun ruang sekolah yang aman, suportif, dan berempati melalui edukasi kesehatan mental, gerakan anti-bullying, pelatihan konselor sebaya, serta pendampingan yang terpercaya.
-        </p>
-        <div class="flex flex-col sm:flex-row justify-center gap-4 pt-4">
-          <a href="#pengumuman-seleksi" class="bg-gold text-navy font-bold px-8 py-3.5 rounded-full shadow-lg hover:bg-gold-light transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-            <i class="fa-solid fa-bullhorn"></i>
-            <span>Pengumuman Seleksi</span>
-          </a>
-          <a href="https://forms.gle/MYV9UsqKePXuBCHD7" target="_blank" class="bg-white/10 border border-white/25 text-white font-semibold px-8 py-3.5 rounded-full hover:bg-white/20 transition backdrop-blur-sm">
-            Open Recruitment 2027/2028
-          </a>
+        <!-- Efek Latar Bergerak -->
+        <div class="hero-fx" id="hero-fx" aria-hidden="true">
+          <div class="fx-blob gold"></div>
+          <div class="fx-blob blue"></div>
+          <div class="fx-sweep"></div>
+          <div class="fx-vignette"></div>
         </div>
 
-        <!-- Tombol Navigasi Slider -->
-        <div class="flex items-center justify-center gap-4 pt-6">
-          <button onclick="prevSlide()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-navy text-white transition flex items-center justify-center border border-white/15" aria-label="Slide sebelumnya">
-            <i class="fa-solid fa-chevron-left text-xs"></i>
-          </button>
-          <div class="flex gap-2" id="slider-dots">
-            <button onclick="currentSlide(0)" class="w-6 h-2 rounded-full bg-gold transition-all duration-300" aria-label="Slide 1"></button>
-            <button onclick="currentSlide(1)" class="w-2 h-2 rounded-full bg-white/40 transition-all duration-300" aria-label="Slide 2"></button>
-            <button onclick="currentSlide(2)" class="w-2 h-2 rounded-full bg-white/40 transition-all duration-300" aria-label="Slide 3"></button>
-            <button onclick="currentSlide(3)" class="w-2 h-2 rounded-full bg-white/40 transition-all duration-300" aria-label="Slide 4"></button>
-          </div>
-          <button onclick="nextSlide()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-navy text-white transition flex items-center justify-center border border-white/15" aria-label="Slide berikutnya">
-            <i class="fa-solid fa-chevron-right text-xs"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Indikator Petunjuk Scroll Ke Bawah -->
-      <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-20 text-center">
-        <a href="#menu-layanan" class="text-gray-300 hover:text-gold transition flex flex-col items-center space-y-1 text-[11px] font-bold tracking-[0.2em] uppercase">
-          <span>Gulir ke Bawah</span>
-          <i class="fa-solid fa-chevron-down scroll-indicator text-gold text-base"></i>
-        </a>
-      </div>
-    </section>
-
-    <!-- Quick Access Menu Grid -->
-    <section id="menu-layanan" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div class="text-center mb-14" data-aos="fade-up">
-        <span class="text-gold-dark text-xs font-extrabold tracking-widest uppercase">Layanan &amp; Informasi</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2">Menu Utama UPPKS</h2>
-        <div class="w-20 h-1 bg-gold mx-auto mt-3 rounded-full"></div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <a href="#edukasi" class="modern-card p-7 rounded-2xl flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="100">
-          <div>
-            <div class="w-12 h-12 rounded-xl bg-navy text-gold flex items-center justify-center text-xl mb-5 shadow-sm group-hover:scale-110 transition-transform">
-              <i class="fa-solid fa-brain"></i>
-            </div>
-            <span class="text-[11px] font-bold text-gold-dark uppercase tracking-wider">Fitur Unggulan</span>
-            <h3 class="text-lg font-extrabold text-navy mt-1 mb-2 group-hover:text-navy-light">Ruang Edukasi</h3>
-            <p class="text-gray-600 text-sm leading-relaxed">
-              Wawasan kesehatan mental remaja, bahaya bullying, serta pembelajaran dari kasus nyata.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-navy">
-            <span>Baca Selengkapnya</span>
-            <i class="fa-solid fa-arrow-right text-gold-dark group-hover:translate-x-1 transition-transform"></i>
-          </div>
-        </a>
-
-        <a href="#pengumuman-seleksi" class="modern-card p-7 rounded-2xl flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="200">
-          <div>
-            <div class="w-12 h-12 rounded-xl bg-gold/20 text-navy flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+        <!-- Konten Utama Hero -->
+        <div class="max-w-4xl mx-auto space-y-6 relative z-20 my-auto" data-aos="fade-up" data-aos-duration="900">
+          <span class="bg-gold/15 text-gold-light text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full border border-gold/40 inline-block backdrop-blur-sm" data-i18n="hero_badge">
+            ✨ Unit Pelatihan dan Pembinaan Konselor Sebaya • Since 2022
+          </span>
+          <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
+            UPPKS <span class="gold-shimmer-text">SMAS Al-Fityan School Medan</span>
+          </h1>
+          <p class="text-base sm:text-lg text-gray-200 max-w-2xl mx-auto leading-relaxed font-normal" data-i18n="hero_desc">
+            Membangun ruang sekolah yang aman, suportif, dan berempati melalui edukasi kesehatan mental, gerakan anti-bullying, pelatihan konselor sebaya, serta pendampingan yang terpercaya.
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-4 pt-4">
+            <a href="#pengumuman-seleksi" class="bg-gold text-navy font-bold px-8 py-3.5 rounded-full shadow-lg hover:bg-gold-light transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
               <i class="fa-solid fa-bullhorn"></i>
-            </div>
-            <span class="text-[11px] font-bold text-gold-dark uppercase tracking-wider">Hasil Seleksi</span>
-            <h3 class="text-lg font-extrabold text-navy mt-1 mb-2">Pengumuman UPPKS</h3>
-            <p class="text-gray-600 text-sm leading-relaxed">
-              Cek daftar nama peserta yang diterima seleksi beserta bidang penempatan dan jadwal orientasi.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-navy">
-            <span>Cek Pengumuman</span>
-            <i class="fa-solid fa-arrow-right text-gold-dark group-hover:translate-x-1 transition-transform"></i>
-          </div>
-        </a>
-
-        <a href="#temancerita" class="modern-card p-7 rounded-2xl flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="300">
-          <div>
-            <div class="w-12 h-12 rounded-xl bg-navy text-gold flex items-center justify-center text-xl mb-5 shadow-sm group-hover:scale-110 transition-transform">
-              <i class="fa-solid fa-comments"></i>
-            </div>
-            <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Konseling Sebaya</span>
-            <h3 class="text-lg font-extrabold text-navy mt-1 mb-2">Teman Cerita</h3>
-            <p class="text-gray-600 text-sm leading-relaxed">
-              Ruang berbagi cerita yang aman, bebas penghakiman, dan dijaga kerahasiaannya 100%.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-navy">
-            <span>Mulai Cerita</span>
-            <i class="fa-solid fa-arrow-right text-gold-dark group-hover:translate-x-1 transition-transform"></i>
-          </div>
-        </a>
-
-        <a href="https://forms.gle/MYV9UsqKePXuBCHD7" target="_blank" class="modern-card p-7 rounded-2xl flex flex-col justify-between group bg-navy text-white border-navy" data-aos="fade-up" data-aos-delay="400">
-          <div>
-            <div class="w-12 h-12 rounded-xl bg-gold text-navy flex items-center justify-center text-xl mb-5 shadow-sm group-hover:scale-110 transition-transform">
-              <i class="fa-solid fa-user-plus"></i>
-            </div>
-            <span class="text-[11px] font-bold text-gold uppercase tracking-wider">Rekrutmen Anggota</span>
-            <h3 class="text-lg font-extrabold text-white mt-1 mb-2">Daftar UPPKS</h3>
-            <p class="text-gray-300 text-sm leading-relaxed">
-              Gabung bersama bidang Media, Humas, atau Pelatihan &amp; Pembinaan periode 2027/2028.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-bold text-gold">
-            <span>Isi Google Form</span>
-            <i class="fa-solid fa-arrow-up-right-from-square group-hover:translate-x-1 transition-transform"></i>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- SECTION KHUSUS: RUANG EDUKASI (KESEHATAN MENTAL, BULLYING & KASUS)    -->
-    <!-- ===================================================================== -->
-    <section id="edukasi" class="py-24 bg-white/75 backdrop-blur-[2px] border-y border-gray-200 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-7xl mx-auto">
-
-        <!-- Header Section Ruang Edukasi -->
-        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
-          <span class="bg-navy/10 text-navy text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider">
-            📚 Pusat Literasi &amp; Kepedulian Siswa
-          </span>
-          <h2 class="text-3xl sm:text-5xl font-extrabold text-navy mt-4">Ruang Edukasi</h2>
-          <p class="text-gray-600 mt-4 text-sm sm:text-base leading-relaxed">
-            Memahami kesehatan mental dan dampak nyata perundungan adalah langkah awal menciptakan lingkungan sekolah yang saling menjaga.
-          </p>
-          <div class="w-20 h-1 bg-gold mx-auto mt-5 rounded-full"></div>
-        </div>
-
-        <!-- Baris 1: Edukasi Kesehatan Mental & Jenis-Jenis Bullying -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-
-          <!-- Kartu Edukasi 1: Kesehatan Mental Remaja -->
-          <div class="modern-card rounded-3xl p-8 sm:p-10 bg-navy-soft/40" data-aos="fade-right" data-aos-duration="800">
-            <div class="flex items-center gap-3 mb-5">
-              <div class="w-12 h-12 rounded-2xl bg-navy text-gold flex items-center justify-center text-xl shadow">
-                <i class="fa-solid fa-heart-pulse"></i>
-              </div>
-              <div>
-                <span class="text-xs font-bold text-gold-dark uppercase tracking-wider">Topik 01</span>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-navy">Menjaga Kesehatan Mental Remaja</h3>
-              </div>
-            </div>
-            <p class="text-gray-600 text-sm leading-relaxed mb-6">
-              Masa SMA penuh dengan dinamika akademik, pertemanan, dan pencarian jati diri. Merasa cemas, lelah, atau kewalahan adalah hal yang wajar—namun tidak boleh dibiarkan berlarut-larut tanpa dukungan.
-            </p>
-            <div class="space-y-3">
-              <div class="bg-white p-4 rounded-xl border border-gray-200/80 flex items-start gap-3">
-                <i class="fa-solid fa-circle-check text-navy mt-1"></i>
-                <div>
-                  <h4 class="font-bold text-navy text-sm">Kenali Sinyal Kelelahan Emosional</h4>
-                  <p class="text-xs text-gray-600 mt-0.5">Perubahan pola tidur, sulit berkonsentrasi belajar, mudah tersinggung, atau keinginan menarik diri dari lingkungan sekitar.</p>
-                </div>
-              </div>
-              <div class="bg-white p-4 rounded-xl border border-gray-200/80 flex items-start gap-3">
-                <i class="fa-solid fa-circle-check text-navy mt-1"></i>
-                <div>
-                  <h4 class="font-bold text-navy text-sm">Langkah Pemulihan Sederhana</h4>
-                  <p class="text-xs text-gray-600 mt-0.5">Berikan jeda istirahat dari layar gawai, atur prioritas tugas, dan ceritakan perasaanmu kepada orang tua, guru BK, atau konselor sebaya.</p>
-                </div>
-              </div>
-            </div>
+              <span data-i18n="hero_btn_ann">Pengumuman Seleksi</span>
+            </a>
+            <a href="https://forms.gle/MYV9UsqKePXuBCHD7" target="_blank" class="bg-white/10 border border-white/25 text-white font-semibold px-8 py-3.5 rounded-full hover:bg-white/20 transition backdrop-blur-sm">
+              Open Recruitment 2027/2028
+            </a>
           </div>
 
-          <!-- Kartu Edukasi 2: Mengenal & Mencegah Bullying -->
-          <div class="modern-card rounded-3xl p-8 sm:p-10 bg-navy-soft/40" data-aos="fade-left" data-aos-duration="800">
-            <div class="flex items-center gap-3 mb-5">
-              <div class="w-12 h-12 rounded-2xl bg-gold text-navy flex items-center justify-center text-xl shadow">
-                <i class="fa-solid fa-hand-holding-heart"></i>
-              </div>
-              <div>
-                <span class="text-xs font-bold text-gold-dark uppercase tracking-wider">Topik 02</span>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-navy">Stop Bullying dalam Segala Bentuk</h3>
-              </div>
-            </div>
-            <p class="text-gray-600 text-sm leading-relaxed mb-6">
-              <em>Bullying</em> (perundungan) adalah tindakan agresif yang dilakukan secara berulang untuk menyakiti atau merendahkan orang lain yang dianggap lebih lemah. Sering kali, perundungan berawal dari hal yang dianggap "sekadar bercanda".
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="bg-white p-4 rounded-xl border border-gray-200/80">
-                <span class="text-xs font-extrabold text-navy block mb-1">🗣️ Bullying Verbal</span>
-                <p class="text-xs text-gray-600">Mengejek fisik, memberi julukan buruk, menghina, atau mempermalukan di depan umum.</p>
-              </div>
-              <div class="bg-white p-4 rounded-xl border border-gray-200/80">
-                <span class="text-xs font-extrabold text-navy block mb-1">🚫 Bullying Sosial</span>
-                <p class="text-xs text-gray-600">Sengaja mengucilkan teman dari kelompok, menyebarkan gosip, atau merusak reputasi.</p>
-              </div>
-              <div class="bg-white p-4 rounded-xl border border-gray-200/80">
-                <span class="text-xs font-extrabold text-navy block mb-1">📱 Cyberbullying</span>
-                <p class="text-xs text-gray-600">Komentar jahat, penyebaran foto/aib tanpa izin, serta ancaman di media sosial.</p>
-              </div>
-              <div class="bg-white p-4 rounded-xl border border-gray-200/80">
-                <span class="text-xs font-extrabold text-navy block mb-1">🛡️ Jadilah Upstander</span>
-                <p class="text-xs text-gray-600">Jangan ikut menertawakan. Dampingi korban dan laporkan tindakan perundungan kepada pihak sekolah.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Baris 2: Sorotan Berita & Studi Kasus Bullying (Refleksi Kasus Silva) -->
-        <div class="bg-navy text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden" data-aos="fade-up" data-aos-duration="900">
-          <div class="absolute right-0 top-0 w-64 h-64 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
-
-          <div class="relative z-10">
-            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-6 mb-8">
-              <div>
-                <span class="bg-gold text-navy text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider">
-                  📰 Sorotan Berita &amp; Refleksi Kasus
-                </span>
-                <h3 class="text-2xl sm:text-3xl font-extrabold mt-3">Belajar dari Kasus Perundungan Remaja (Kasus Silva)</h3>
-              </div>
-              <span class="text-xs text-gold-light border border-gold/30 px-4 py-2 rounded-full">
-                Pelajaran Penting Bagi Pelajar
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-              <div class="lg:col-span-2 space-y-4 text-gray-200 text-sm sm:text-base leading-relaxed">
-                <p>
-                  Berbagai pemberitaan nasional menyoroti kasus perundungan berat yang menimpa seorang pelajar bernama <strong class="text-gold-light">Silva</strong>, yang bermula dari konflik pertemanan dan tekanan lingkungan sebaya hingga berdampak fatal pada kondisi fisik dan psikologisnya.
-                </p>
-                <p>
-                  Kasus tersebut menjadi pengingat keras bagi seluruh dunia pendidikan bahwa <strong class="text-white">perundungan tidak pernah boleh dianggap remeh</strong>. Apa yang awalnya dianggap sebagai perselisihan biasa atau tekanan kelompok, jika dibiarkan tanpa kepedulian orang-orang di sekitar, dapat meninggalkan luka mendalam dan merenggut masa depan seseorang.
-                </p>
-                <div class="bg-white/10 border-l-4 border-gold p-4 rounded-r-xl mt-4">
-                  <p class="text-xs sm:text-sm italic text-gray-100">
-                    "Satu ucapan yang menyakitkan atau sikap diam saat melihat teman ditindas bisa berdampak besar bagi hidup seseorang. Sebaliknya, satu uluran tangan dan kepedulian mampu menyelamatkan harapan mereka."
-                  </p>
-                </div>
-              </div>
-
-              <div class="bg-navy-dark/80 border border-gold/30 rounded-2xl p-6 space-y-4">
-                <h4 class="text-gold font-extrabold text-base flex items-center gap-2">
-                  <i class="fa-solid fa-lightbulb"></i>
-                  <span>3 Pelajaran untuk Kita</span>
-                </h4>
-                <ul class="space-y-3 text-xs sm:text-sm text-gray-300">
-                  <li class="flex items-start gap-2.5">
-                    <span class="bg-gold text-navy font-bold w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-xs mt-0.5">1</span>
-                    <span><strong>Jangan Memendam Sendiri:</strong> Jika mengalami tekanan atau ancaman dari teman, segera ceritakan kepada orang tua, guru BK, atau konselor sebaya UPPKS.</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="bg-gold text-navy font-bold w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-xs mt-0.5">2</span>
-                    <span><strong>Peka Terhadap Teman:</strong> Perhatikan teman di kelas yang tiba-tiba murung, takut ke sekolah, atau dijauhi. Tanyakan kabarnya dengan tulus.</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="bg-gold text-navy font-bold w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-xs mt-0.5">3</span>
-                    <span><strong>Budaya Saling Menghargai:</strong> Jadikan SMAS Al-Fityan School Medan sebagai lingkungan ukhuwah yang bebas dari ejekan maupun kekerasan.</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- About UPPKS & 4 Pilar Pembinaan -->
-    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div class="text-center mb-14" data-aos="fade-up">
-        <span class="text-gold-dark text-xs font-extrabold tracking-widest uppercase">Identitas &amp; Standar Kerja</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2">Tentang UPPKS SMAS Al-Fityan School Medan</h2>
-        <div class="w-16 h-1 bg-gold mx-auto mt-3 rounded-full"></div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-        <div class="modern-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
-          <div class="w-12 h-12 bg-navy text-gold rounded-xl flex items-center justify-center font-bold text-lg mb-4 shadow">
-            <i class="fa-solid fa-book-open"></i>
-          </div>
-          <h3 class="text-lg font-extrabold text-navy mb-2">1. Apa itu UPPKS?</h3>
-          <p class="text-gray-600 text-sm leading-relaxed">
-            Unit Pelatihan dan Pembinaan Konselor Sebaya (UPPKS) adalah wadah resmi pengembangan diri, konseling sebaya, serta pusat dukungan psikososial dan kegiatan positif bagi seluruh siswa di sekolah.
-          </p>
-        </div>
-
-        <div class="modern-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
-          <div class="w-12 h-12 bg-gold text-navy rounded-xl flex items-center justify-center font-bold text-lg mb-4 shadow">
-            <i class="fa-solid fa-bullseye"></i>
-          </div>
-          <h3 class="text-lg font-extrabold text-navy mb-2">2. Tujuan Utama</h3>
-          <p class="text-gray-600 text-sm leading-relaxed">
-            Menjadi jembatan empati yang membantu siswa mengatasi tantangan remaja, mengarahkan potensi positif, serta menciptakan lingkungan sekolah yang aman, suportif, dan kondusif untuk belajar.
-          </p>
-        </div>
-
-        <div class="modern-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="300">
-          <div class="w-12 h-12 bg-navy text-gold rounded-xl flex items-center justify-center font-bold text-lg mb-4 shadow">
-            <i class="fa-solid fa-handshake"></i>
-          </div>
-          <h3 class="text-lg font-extrabold text-navy mb-2">3. 4 Pilar Organisasi</h3>
-          <p class="text-gray-600 text-sm leading-relaxed">
-            Berlandaskan pada prinsip <strong>Competence</strong>, <strong>Responsiveness</strong>, <strong>Professionalism</strong>, dan <strong>Confidentiality</strong> (menjaga kerahasiaan dan amanah setiap cerita siswa).
-          </p>
-        </div>
-      </div>
-
-      <!-- Ringkasan 4 Pilar Pembinaan UPPKS -->
-      <div class="rounded-3xl bg-royal-900 p-8 sm:p-10 text-ivory shadow-xl border border-gold/25" data-aos="fade-up">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5 mb-6">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-widest text-gold-400">Kerangka Pelatihan &amp; Pendampingan</p>
-            <h3 class="mt-1 font-display text-2xl sm:text-3xl font-bold text-ivory">4 Pilar Pembinaan Konselor Sebaya UPPKS</h3>
-          </div>
-          <span class="rounded-lg bg-crimson-700/80 px-3 py-1 text-xs font-bold text-ivory">Standar Aktif</span>
-        </div>
-
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 text-sm">
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
-            <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gold-400/15 font-bold text-gold-300">01</span>
-            <p class="mt-3 font-bold text-ivory">Seleksi &amp; Orientasi Dasar</p>
-            <p class="mt-1 text-ivory/75">Membekali calon konselor sebaya dengan empati, batasan peran, dan etika kerahasiaan.</p>
-          </div>
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
-            <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gold-400/15 font-bold text-gold-300">02</span>
-            <p class="mt-3 font-bold text-ivory">Pelatihan Keterampilan Konseling</p>
-            <p class="mt-1 text-ivory/75">Latihan mendengarkan aktif, parafrasa, pertanyaan terbuka, dan fasilitasi diskusi sebaya.</p>
-          </div>
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
-            <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gold-400/15 font-bold text-gold-300">03</span>
-            <p class="mt-3 font-bold text-ivory">Supervisi &amp; Refleksi Rutin</p>
-            <p class="mt-1 text-ivory/75">Sesi evaluasi kasus anonim bersama pembina untuk menjaga kualitas pendampingan.</p>
-          </div>
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
-            <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gold-400/15 font-bold text-gold-300">04</span>
-            <p class="mt-3 font-bold text-ivory">Rujukan &amp; Jejaring Profesional</p>
-            <p class="mt-1 text-ivory/75">Menghubungkan kasus di luar kapasitas sebaya ke konselor profesional atau layanan terkait.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Katalog Modul Pelatihan & Pembinaan dengan Filter Kategori -->
-    <section id="katalog-program" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-aos="fade-up">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-gold-dark">Kurikulum &amp; Kegiatan</span>
-          <h2 class="mt-1 font-display text-3xl sm:text-4xl font-bold text-navy">
-            6 Modul Pelatihan &amp; Pembinaan Konselor Sebaya
-          </h2>
-        </div>
-
-        <!-- Tombol Filter -->
-        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter modul dan layanan">
-          <button type="button" data-filter="all" class="tab-btn active rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition">
-            Semua
-          </button>
-          <button type="button" data-filter="pelatihan" class="tab-btn rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition">
-            Pelatihan Dasar
-          </button>
-          <button type="button" data-filter="pembinaan" class="tab-btn rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition">
-            Pembinaan &amp; Supervisi
-          </button>
-          <button type="button" data-filter="edukasi" class="tab-btn rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition">
-            Edukasi &amp; Rujukan
-          </button>
-        </div>
-      </div>
-
-      <div id="program-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <!-- Card 1 -->
-        <article data-category="pelatihan" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
-          <div class="flex items-center justify-between">
-            <span class="rounded-lg bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">Pelatihan Dasar</span>
-            <span class="text-xs font-semibold text-navy/60">Komunikasi Inti</span>
-          </div>
-          <h3 class="mt-4 font-display text-2xl font-bold text-navy">Mendengarkan Aktif &amp; Empati</h3>
-          <p class="mt-2 text-sm leading-relaxed text-navy/75">
-            Latihan menangkap pesan verbal maupun nonverbal tanpa menghakimi, merangkum inti cerita, dan membangun rasa aman saat sesi berbagi sebaya.
-          </p>
-        </article>
-
-        <!-- Card 2 -->
-        <article data-category="pelatihan" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
-          <div class="flex items-center justify-between">
-            <span class="rounded-lg bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">Pelatihan Dasar</span>
-            <span class="text-xs font-semibold text-navy/60">Kode Etik</span>
-          </div>
-          <h3 class="mt-4 font-display text-2xl font-bold text-navy">Etika Konselor Sebaya &amp; Batasan Peran</h3>
-          <p class="mt-2 text-sm leading-relaxed text-navy/75">
-            Pemahaman prinsip kerahasiaan, kesukarelaan, batasan kompetensi konselor sebaya, serta kapan harus melibatkan pembina atau ahli.
-          </p>
-        </article>
-
-        <!-- Card 3 -->
-        <article data-category="pembinaan" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
-          <div class="flex items-center justify-between">
-            <span class="rounded-lg bg-rose-100 px-3 py-1 text-xs font-bold text-rose-900">Pembinaan &amp; Supervisi</span>
-            <span class="text-xs font-semibold text-navy/60">Pendampingan Kasus</span>
-          </div>
-          <h3 class="mt-4 font-display text-2xl font-bold text-navy">Supervisi Kelompok &amp; Debriefing</h3>
-          <p class="mt-2 text-sm leading-relaxed text-navy/75">
-            Forum pembinaan berkala untuk meninjau jalannya pendampingan, meluruskan strategi komunikasi, dan mencegah kelelahan emosional (<em>compassion fatigue</em>).
-          </p>
-        </article>
-
-        <!-- Card 4 -->
-        <article data-category="pembinaan" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
-          <div class="flex items-center justify-between">
-            <span class="rounded-lg bg-rose-100 px-3 py-1 text-xs font-bold text-rose-900">Pembinaan &amp; Supervisi</span>
-            <span class="text-xs font-semibold text-navy/60">Kemandirian Diri</span>
-          </div>
-          <h3 class="mt-4 font-display text-2xl font-bold text-navy">Manajemen Stres &amp; Self-Care Konselor</h3>
-          <p class="mt-2 text-sm leading-relaxed text-navy/75">
-            Pembekalan teknik pemulihan emosi, pengelolaan beban akademik/aktivitas, serta pemeliharaan batasan sehat bagi konselor sebaya.
-          </p>
-        </article>
-
-        <!-- Card 5 -->
-        <article data-category="edukasi" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
-          <div class="flex items-center justify-between">
-            <span class="rounded-lg bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900">Edukasi &amp; Rujukan</span>
-            <span class="text-xs font-semibold text-navy/60">Preventif</span>
-          </div>
-          <h3 class="mt-4 font-display text-2xl font-bold text-navy">Kampanye Kesehatan Mental &amp; Relasi Sebaya</h3>
-          <p class="mt-2 text-sm leading-relaxed text-navy/75">
-            Penyelenggaraan diskusi tematik, lokakarya ringan, dan media edukasi sebaya mengenai adaptasi lingkungan, manajemen emosi, dan komunikasi sehat.
-          </p>
-        </article>
-
-        <!-- Card 6 -->
-        <article data-category="edukasi" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
-          <div class="flex items-center justify-between">
-            <span class="rounded-lg bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900">Edukasi &amp; Rujukan</span>
-            <span class="text-xs font-semibold text-navy/60">Protokol Aman</span>
-          </div>
-          <h3 class="mt-4 font-display text-2xl font-bold text-navy">Alur Rujukan &amp; Tanggap Darurat</h3>
-          <p class="mt-2 text-sm leading-relaxed text-navy/75">
-            Panduan praktis mengidentifikasi situasi berisiko tinggi dan meneruskan rujukan secara cepat serta aman kepada pembina atau layanan profesional.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Alur Pelatihan & Pembinaan Konselor Sebaya -->
-    <section id="alur-pembinaan" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div class="rounded-3xl bg-royal-900 p-8 sm:p-12 text-ivory shadow-xl" data-aos="fade-up">
-        <div class="max-w-2xl">
-          <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Tahapan Berjenjang</span>
-          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold">Alur Pelatihan &amp; Pembinaan Konselor Sebaya</h2>
-        </div>
-
-        <div class="mt-10 grid gap-6 md:grid-cols-4">
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
-            <span class="font-display text-3xl font-bold text-gold-400">1</span>
-            <h3 class="mt-2 font-bold text-ivory">Pendaftaran &amp; Seleksi</h3>
-            <p class="mt-1.5 text-sm text-ivory/75">Menjaring calon konselor sebaya yang berkomitmen, terbuka, dan menjunjung etika.</p>
-          </div>
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
-            <span class="font-display text-3xl font-bold text-gold-400">2</span>
-            <h3 class="mt-2 font-bold text-ivory">Pelatihan Modul</h3>
-            <p class="mt-1.5 text-sm text-ivory/75">Mengikuti pelatihan keterampilan dasar konseling sebaya dan simulasi kasus.</p>
-          </div>
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
-            <span class="font-display text-3xl font-bold text-gold-400">3</span>
-            <h3 class="mt-2 font-bold text-ivory">Praktik Terbimbing</h3>
-            <p class="mt-1.5 text-sm text-ivory/75">Melakukan pendampingan sebaya awal di bawah supervisi pembina UPPKS.</p>
-          </div>
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
-            <span class="font-display text-3xl font-bold text-gold-400">4</span>
-            <h3 class="mt-2 font-bold text-ivory">Pembinaan Lanjutan</h3>
-            <p class="mt-1.5 text-sm text-ivory/75">Evaluasi berkala, penguatan kapasitas tematik, dan pengayaan materi lanjutan.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- SECTION BARU: PENGUMUMAN HASIL SELEKSI UPPKS                          -->
-    <!-- ===================================================================== -->
-    <section id="pengumuman-seleksi" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div class="rounded-3xl bg-white/85 backdrop-blur-[2px] border border-gray-200 p-8 sm:p-12 shadow-card" data-aos="fade-up">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-gray-100 pb-8">
-          <div>
-            <span class="bg-gold/20 text-navy text-xs font-extrabold px-4 py-1.5 rounded-full border border-gold/50 inline-block">
-              📢 Informasi Resmi Anggota Baru
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-3">
-              Pengumuman Hasil Seleksi UPPKS
-            </h2>
-            <p class="text-gray-600 text-sm sm:text-base mt-2 max-w-2xl">
-              Daftar nama peserta yang dinyatakan lolos seleksi administrasi dan wawancara UPPKS SMAS Al-Fityan School Medan.
-            </p>
-          </div>
-          <div class="text-xs font-semibold text-navy/70 bg-navy-soft px-4 py-2.5 rounded-xl border border-navy/10">
-            Status: <span id="seleksi-status-badge" class="text-navy font-extrabold">Siap Diperbarui Pengurus</span>
-          </div>
-        </div>
-
-        <!-- Pencarian & Filter Bidang -->
-        <div class="mt-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-          <div class="relative flex-1 max-w-md">
-            <i class="fa-solid fa-magnifying-glass text-gray-400 absolute left-4 top-1/2 -translate-y-1/2 text-sm"></i>
-            <input
-              type="text"
-              id="cari-peserta-seleksi"
-              placeholder="Cari nama atau kelas (contoh: X, XI, Aisyah)..."
-              class="w-full rounded-xl border border-gray-200 bg-gray-50/80 pl-10 pr-4 py-2.5 text-sm text-navy focus:border-gold focus:bg-white focus:outline-none"
-            />
-          </div>
-
-          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter bidang pengumuman seleksi">
-            <button type="button" data-seleksi-filter="all" class="seleksi-tab tab-btn active rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition">
-              Semua Bidang
+          <!-- Tombol Navigasi Slider -->
+          <div class="flex items-center justify-center gap-4 pt-6">
+            <button onclick="prevSlide()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-navy text-white transition flex items-center justify-center border border-white/15" aria-label="Slide sebelumnya">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
             </button>
-            <button type="button" data-seleksi-filter="Media" class="seleksi-tab tab-btn rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition">
-              Media
-            </button>
-            <button type="button" data-seleksi-filter="Humas" class="seleksi-tab tab-btn rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition">
-              Humas
-            </button>
-            <button type="button" data-seleksi-filter="Pelatihan & Pembinaan" class="seleksi-tab tab-btn rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition">
-              Pelatihan &amp; Pembinaan
+            <div class="flex gap-2" id="slider-dots">
+              <button onclick="currentSlide(0)" class="w-6 h-2 rounded-full bg-gold transition-all duration-300" aria-label="Slide 1"></button>
+              <button onclick="currentSlide(1)" class="w-2 h-2 rounded-full bg-white/40 transition-all duration-300" aria-label="Slide 2"></button>
+              <button onclick="currentSlide(2)" class="w-2 h-2 rounded-full bg-white/40 transition-all duration-300" aria-label="Slide 3"></button>
+              <button onclick="currentSlide(3)" class="w-2 h-2 rounded-full bg-white/40 transition-all duration-300" aria-label="Slide 4"></button>
+            </div>
+            <button onclick="nextSlide()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-navy text-white transition flex items-center justify-center border border-white/15" aria-label="Slide berikutnya">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
             </button>
           </div>
         </div>
 
-        <!-- Grid Daftar Hasil Seleksi -->
-        <div id="seleksi-list-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
-
-        <!-- Catatan Langkah Selanjutnya -->
-        <div class="mt-8 rounded-2xl bg-navy-soft/80 border border-navy/10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="text-xs sm:text-sm text-navy/85 leading-relaxed">
-            <strong class="text-navy">Catatan Orientasi:</strong> Peserta yang tercantum di atas diharapkan memantau informasi orientasi anggota baru dan konfirmasi melalui kanal resmi pembina/pengurus UPPKS.
-          </div>
-          <a href="https://forms.gle/MYV9UsqKePXuBCHD7" target="_blank" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-xs font-bold text-gold hover:bg-navy-light transition">
-            <i class="fa-solid fa-file-lines"></i>
-            <span>Form Pendaftaran</span>
+        <!-- Indikator Petunjuk Scroll Ke Bawah -->
+        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-20 text-center">
+          <a href="#menu-layanan" class="text-gray-300 hover:text-gold transition flex flex-col items-center space-y-1 text-[11px] font-bold tracking-[0.2em] uppercase">
+            <span data-i18n="scroll_down">Gulir ke Bawah</span>
+            <i class="fa-solid fa-chevron-down scroll-indicator text-gold text-base"></i>
           </a>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Teman Cerita Section -->
-    <section id="temancerita" class="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-      <div class="bg-gradient-to-br from-navy via-navy-light to-navy-dark text-white rounded-3xl p-8 sm:p-14 shadow-2xl relative overflow-hidden border border-gold/30" data-aos="zoom-in" data-aos-duration="800">
-        <div class="absolute -right-8 -bottom-8 text-white/5 text-9xl pointer-events-none">
-          <i class="fa-solid fa-comments"></i>
+      <!-- Quick Access Menu Grid -->
+      <section id="menu-layanan" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <span class="text-gold-dark text-xs font-extrabold tracking-widest uppercase" data-i18n="menu_kicker">Layanan &amp; Informasi</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2" data-i18n="menu_title">Menu Utama UPPKS</h2>
+          <div class="w-20 h-1 bg-gold mx-auto mt-3 rounded-full"></div>
         </div>
-        <div class="relative z-10 space-y-6 text-center max-w-2xl mx-auto">
-          <span class="bg-gold/20 text-gold-light text-xs font-bold px-4 py-1.5 rounded-full border border-gold/40 inline-block">
-            💬 Layanan Curhat &amp; Konseling Sebaya
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold">Teman Cerita UPPKS</h2>
-          <p class="text-gray-200 text-sm sm:text-base leading-relaxed">
-            Punya masalah akademik, stres tugas, atau butuh teman untuk berbagi cerita? Jangan dipendam sendiri. Kirim pesan lewat DM Instagram kami, dan kami siap mendengar dengan penuh empati serta kerahasiaan terjamin 100%.
-          </p>
-          <div class="pt-3 flex justify-center">
-            <a href="https://instagram.com/uppks_afisme" target="_blank" class="bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white font-bold px-8 py-4 rounded-full shadow-lg hover:scale-105 transition duration-300 flex items-center justify-center gap-2.5 text-sm sm:text-base">
-              <i class="fa-brands fa-instagram text-xl"></i>
-              <span>DM Instagram @uppks_afisme</span>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <a href="#edukasi" class="modern-card p-7 rounded-2xl flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="100">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-navy text-gold flex items-center justify-center text-xl mb-5 shadow-sm group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <span class="text-[11px] font-bold text-gold-dark uppercase tracking-wider" data-i18n="card1_tag">Fitur Unggulan</span>
+              <h3 class="text-lg font-extrabold text-navy mt-1 mb-2 group-hover:text-navy-light" data-i18n="nav_edu">Ruang Edukasi</h3>
+              <p class="text-gray-600 text-sm leading-relaxed" data-i18n="card1_desc">
+                Wawasan kesehatan mental remaja, bahaya bullying, serta pembelajaran dari kasus nyata.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-navy">
+              <span data-i18n="read_more">Baca Selengkapnya</span>
+              <i class="fa-solid fa-arrow-right text-gold-dark group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </a>
+
+          <a href="#pengumuman-seleksi" class="modern-card p-7 rounded-2xl flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="200">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-gold/20 text-navy flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-bullhorn"></i>
+              </div>
+              <span class="text-[11px] font-bold text-gold-dark uppercase tracking-wider" data-i18n="card2_tag">Hasil Seleksi</span>
+              <h3 class="text-lg font-extrabold text-navy mt-1 mb-2" data-i18n="card2_title">Pengumuman UPPKS</h3>
+              <p class="text-gray-600 text-sm leading-relaxed" data-i18n="card2_desc">
+                Cek daftar nama peserta yang diterima seleksi beserta bidang penempatan dan jadwal orientasi.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-navy">
+              <span data-i18n="card2_cta">Cek Pengumuman</span>
+              <i class="fa-solid fa-arrow-right text-gold-dark group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </a>
+
+          <a href="#temancerita" class="modern-card p-7 rounded-2xl flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="300">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-navy text-gold flex items-center justify-center text-xl mb-5 shadow-sm group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-comments"></i>
+              </div>
+              <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider" data-i18n="card3_tag">Konseling Sebaya</span>
+              <h3 class="text-lg font-extrabold text-navy mt-1 mb-2">Teman Cerita</h3>
+              <p class="text-gray-600 text-sm leading-relaxed" data-i18n="card3_desc">
+                Ruang berbagi cerita yang aman, bebas penghakiman, dan dijaga kerahasiaannya 100%.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-navy">
+              <span data-i18n="card3_cta">Mulai Cerita</span>
+              <i class="fa-solid fa-arrow-right text-gold-dark group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </a>
+
+          <a href="https://forms.gle/MYV9UsqKePXuBCHD7" target="_blank" class="modern-card p-7 rounded-2xl flex flex-col justify-between group bg-navy text-white border-navy" data-aos="fade-up" data-aos-delay="400">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-gold text-navy flex items-center justify-center text-xl mb-5 shadow-sm group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-user-plus"></i>
+              </div>
+              <span class="text-[11px] font-bold text-gold uppercase tracking-wider" data-i18n="card4_tag">Rekrutmen Anggota</span>
+              <h3 class="text-lg font-extrabold text-white mt-1 mb-2" data-i18n="card4_title">Daftar UPPKS</h3>
+              <p class="text-gray-300 text-sm leading-relaxed" data-i18n="card4_desc">
+                Gabung bersama bidang Media, Humas, atau Pelatihan &amp; Pembinaan periode 2027/2028.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-bold text-gold">
+              <span data-i18n="card4_cta">Isi Google Form</span>
+              <i class="fa-solid fa-arrow-up-right-from-square group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION KHUSUS: RUANG EDUKASI (KESEHATAN MENTAL, BULLYING & KASUS)    -->
+      <!-- ===================================================================== -->
+      <section id="edukasi" class="py-24 bg-white/75 backdrop-blur-[2px] border-y border-gray-200 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+
+          <!-- Header Section Ruang Edukasi -->
+          <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+            <span class="bg-navy/10 text-navy text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider" data-i18n="edu_badge">
+              📚 Pusat Literasi &amp; Kepedulian Siswa
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-navy mt-4" data-i18n="nav_edu">Ruang Edukasi</h2>
+            <p class="text-gray-600 mt-4 text-sm sm:text-base leading-relaxed" data-i18n="edu_desc">
+              Memahami kesehatan mental dan dampak nyata perundungan adalah langkah awal menciptakan lingkungan sekolah yang saling menjaga.
+            </p>
+            <div class="w-20 h-1 bg-gold mx-auto mt-5 rounded-full"></div>
+          </div>
+
+          <!-- Baris 1: Edukasi Kesehatan Mental & Jenis-Jenis Bullying -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+
+            <!-- Kartu Edukasi 1: Kesehatan Mental Remaja -->
+            <div class="modern-card rounded-3xl p-8 sm:p-10 bg-navy-soft/40" data-aos="fade-right" data-aos-duration="800">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-navy text-gold flex items-center justify-center text-xl shadow">
+                  <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-bold text-gold-dark uppercase tracking-wider" data-i18n="topic_1">Topik 01</span>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-navy" data-i18n="edu1_title">Menjaga Kesehatan Mental Remaja</h3>
+                </div>
+              </div>
+              <p class="text-gray-600 text-sm leading-relaxed mb-6" data-i18n="edu1_desc">
+                Masa SMA penuh dengan dinamika akademik, pertemanan, dan pencarian jati diri. Merasa cemas, lelah, atau kewalahan adalah hal yang wajar—namun tidak boleh dibiarkan berlarut-larut tanpa dukungan.
+              </p>
+              <div class="space-y-3">
+                <div class="bg-white p-4 rounded-xl border border-gray-200/80 flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-navy mt-1"></i>
+                  <div>
+                    <h4 class="font-bold text-navy text-sm" data-i18n="edu1_b1_title">Kenali Sinyal Kelelahan Emosional</h4>
+                    <p class="text-xs text-gray-600 mt-0.5" data-i18n="edu1_b1_desc">Perubahan pola tidur, sulit berkonsentrasi belajar, mudah tersinggung, atau keinginan menarik diri dari lingkungan sekitar.</p>
+                  </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-200/80 flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-navy mt-1"></i>
+                  <div>
+                    <h4 class="font-bold text-navy text-sm" data-i18n="edu1_b2_title">Langkah Pemulihan Sederhana</h4>
+                    <p class="text-xs text-gray-600 mt-0.5" data-i18n="edu1_b2_desc">Berikan jeda istirahat dari layar gawai, atur prioritas tugas, dan ceritakan perasaanmu kepada orang tua, guru BK, atau konselor sebaya.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu Edukasi 2: Mengenal & Mencegah Bullying -->
+            <div class="modern-card rounded-3xl p-8 sm:p-10 bg-navy-soft/40" data-aos="fade-left" data-aos-duration="800">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-gold text-navy flex items-center justify-center text-xl shadow">
+                  <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-bold text-gold-dark uppercase tracking-wider" data-i18n="topic_2">Topik 02</span>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-navy" data-i18n="edu2_title">Stop Bullying dalam Segala Bentuk</h3>
+                </div>
+              </div>
+              <p class="text-gray-600 text-sm leading-relaxed mb-6" data-i18n="edu2_desc">
+                Bullying (perundungan) adalah tindakan agresif yang dilakukan secara berulang untuk menyakiti atau merendahkan orang lain yang dianggap lebih lemah. Sering kali, perundungan berawal dari hal yang dianggap "sekadar bercanda".
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-white p-4 rounded-xl border border-gray-200/80">
+                  <span class="text-xs font-extrabold text-navy block mb-1" data-i18n="bul1_title">🗣️ Bullying Verbal</span>
+                  <p class="text-xs text-gray-600" data-i18n="bul1_desc">Mengejek fisik, memberi julukan buruk, menghina, atau mempermalukan di depan umum.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-200/80">
+                  <span class="text-xs font-extrabold text-navy block mb-1" data-i18n="bul2_title">🚫 Bullying Sosial</span>
+                  <p class="text-xs text-gray-600" data-i18n="bul2_desc">Sengaja mengucilkan teman dari kelompok, menyebarkan gosip, atau merusak reputasi.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-200/80">
+                  <span class="text-xs font-extrabold text-navy block mb-1" data-i18n="bul3_title">📱 Cyberbullying</span>
+                  <p class="text-xs text-gray-600" data-i18n="bul3_desc">Komentar jahat, penyebaran foto/aib tanpa izin, serta ancaman di media sosial.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-200/80">
+                  <span class="text-xs font-extrabold text-navy block mb-1" data-i18n="bul4_title">🛡️ Jadilah Upstander</span>
+                  <p class="text-xs text-gray-600" data-i18n="bul4_desc">Jangan ikut menertawakan. Dampingi korban dan laporkan tindakan perundungan kepada pihak sekolah.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Baris 2: Sorotan Berita & Studi Kasus Bullying (Refleksi Kasus Silva) -->
+          <div class="bg-navy text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden" data-aos="fade-up" data-aos-duration="900">
+            <div class="absolute right-0 top-0 w-64 h-64 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-6 mb-8">
+                <div>
+                  <span class="bg-gold text-navy text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider" data-i18n="case_badge">
+                    📰 Sorotan Berita &amp; Refleksi Kasus
+                  </span>
+                  <h3 class="text-2xl sm:text-3xl font-extrabold mt-3" data-i18n="case_title">Belajar dari Kasus Perundungan Remaja (Kasus Silva)</h3>
+                </div>
+                <span class="text-xs text-gold-light border border-gold/30 px-4 py-2 rounded-full" data-i18n="case_subbadge">
+                  Pelajaran Penting Bagi Pelajar
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                <div class="lg:col-span-2 space-y-4 text-gray-200 text-sm sm:text-base leading-relaxed">
+                  <p data-i18n="case_p1">
+                    Berbagai pemberitaan nasional menyoroti kasus perundungan berat yang menimpa seorang pelajar bernama Silva, yang bermula dari konflik pertemanan dan tekanan lingkungan sebaya hingga berdampak fatal pada kondisi fisik dan psikologisnya.
+                  </p>
+                  <p data-i18n="case_p2">
+                    Kasus tersebut menjadi pengingat keras bagi seluruh dunia pendidikan bahwa perundungan tidak pernah boleh dianggap remeh. Apa yang awalnya dianggap sebagai perselisihan biasa atau tekanan kelompok, jika dibiarkan tanpa kepedulian orang-orang di sekitar, dapat meninggalkan luka mendalam dan merenggut masa depan seseorang.
+                  </p>
+                  <div class="bg-white/10 border-l-4 border-gold p-4 rounded-r-xl mt-4">
+                    <p class="text-xs sm:text-sm italic text-gray-100" data-i18n="case_quote">
+                      "Satu ucapan yang menyakitkan atau sikap diam saat melihat teman ditindas bisa berdampak besar bagi hidup seseorang. Sebaliknya, satu uluran tangan dan kepedulian mampu menyelamatkan harapan mereka."
+                    </p>
+                  </div>
+                </div>
+
+                <div class="bg-navy-dark/80 border border-gold/30 rounded-2xl p-6 space-y-4">
+                  <h4 class="text-gold font-extrabold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span data-i18n="case_lessons_title">3 Pelajaran untuk Kita</span>
+                  </h4>
+                  <ul class="space-y-3 text-xs sm:text-sm text-gray-300">
+                    <li class="flex items-start gap-2.5">
+                      <span class="bg-gold text-navy font-bold w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-xs mt-0.5">1</span>
+                      <span data-i18n="case_l1">Jangan Memendam Sendiri: Jika mengalami tekanan atau ancaman dari teman, segera ceritakan kepada orang tua, guru BK, atau konselor sebaya UPPKS.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="bg-gold text-navy font-bold w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-xs mt-0.5">2</span>
+                      <span data-i18n="case_l2">Peka Terhadap Teman: Perhatikan teman di kelas yang tiba-tiba murung, takut ke sekolah, atau dijauhi. Tanyakan kabarnya dengan tulus.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="bg-gold text-navy font-bold w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-xs mt-0.5">3</span>
+                      <span data-i18n="case_l3">Budaya Saling Menghargai: Jadikan SMAS Al-Fityan School Medan sebagai lingkungan ukhuwah yang bebas dari ejekan maupun kekerasan.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- About UPPKS & 4 Pilar Pembinaan -->
+      <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <span class="text-gold-dark text-xs font-extrabold tracking-widest uppercase" data-i18n="about_kicker">Identitas &amp; Standar Kerja</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2" data-i18n="about_title">Tentang UPPKS SMAS Al-Fityan School Medan</h2>
+          <div class="w-16 h-1 bg-gold mx-auto mt-3 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div class="modern-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+            <div class="w-12 h-12 bg-navy text-gold rounded-xl flex items-center justify-center font-bold text-lg mb-4 shadow">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-navy mb-2" data-i18n="ab1_title">1. Apa itu UPPKS?</h3>
+            <p class="text-gray-600 text-sm leading-relaxed" data-i18n="ab1_desc">
+              Unit Pelatihan dan Pembinaan Konselor Sebaya (UPPKS) adalah wadah resmi pengembangan diri, konseling sebaya, serta pusat dukungan psikososial dan kegiatan positif bagi seluruh siswa di sekolah.
+            </p>
+          </div>
+
+          <div class="modern-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+            <div class="w-12 h-12 bg-gold text-navy rounded-xl flex items-center justify-center font-bold text-lg mb-4 shadow">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-navy mb-2" data-i18n="ab2_title">2. Tujuan Utama</h3>
+            <p class="text-gray-600 text-sm leading-relaxed" data-i18n="ab2_desc">
+              Menjadi jembatan empati yang membantu siswa mengatasi tantangan remaja, mengarahkan potensi positif, serta menciptakan lingkungan sekolah yang aman, suportif, dan kondusif untuk belajar.
+            </p>
+          </div>
+
+          <div class="modern-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="300">
+            <div class="w-12 h-12 bg-navy text-gold rounded-xl flex items-center justify-center font-bold text-lg mb-4 shadow">
+              <i class="fa-solid fa-handshake"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-navy mb-2" data-i18n="ab3_title">3. 4 Pilar Organisasi</h3>
+            <p class="text-gray-600 text-sm leading-relaxed" data-i18n="ab3_desc">
+              Berlandaskan pada prinsip Competence, Responsiveness, Professionalism, dan Confidentiality (menjaga kerahasiaan dan amanah setiap cerita siswa).
+            </p>
+          </div>
+        </div>
+
+        <!-- Ringkasan 4 Pilar Pembinaan UPPKS -->
+        <div class="rounded-3xl bg-royal-900 p-8 sm:p-10 text-ivory shadow-xl border border-gold/25" data-aos="fade-up">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-gold-400" data-i18n="pilar_kicker">Kerangka Pelatihan &amp; Pendampingan</p>
+              <h3 class="mt-1 font-display text-2xl sm:text-3xl font-bold text-ivory" data-i18n="pilar_title">4 Pilar Pembinaan Konselor Sebaya UPPKS</h3>
+            </div>
+            <span class="rounded-lg bg-crimson-700/80 px-3 py-1 text-xs font-bold text-ivory" data-i18n="pilar_badge">Standar Aktif</span>
+          </div>
+
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gold-400/15 font-bold text-gold-300">01</span>
+              <p class="mt-3 font-bold text-ivory" data-i18n="p1_title">Seleksi &amp; Orientasi Dasar</p>
+              <p class="mt-1 text-ivory/75" data-i18n="p1_desc">Membekali calon konselor sebaya dengan empati, batasan peran, dan etika kerahasiaan.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gold-400/15 font-bold text-gold-300">02</span>
+              <p class="mt-3 font-bold text-ivory" data-i18n="p2_title">Pelatihan Keterampilan Konseling</p>
+              <p class="mt-1 text-ivory/75" data-i18n="p2_desc">Latihan mendengarkan aktif, parafrasa, pertanyaan terbuka, dan fasilitasi diskusi sebaya.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gold-400/15 font-bold text-gold-300">03</span>
+              <p class="mt-3 font-bold text-ivory" data-i18n="p3_title">Supervisi &amp; Refleksi Rutin</p>
+              <p class="mt-1 text-ivory/75" data-i18n="p3_desc">Sesi evaluasi kasus anonim bersama pembina untuk menjaga kualitas pendampingan.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gold-400/15 font-bold text-gold-300">04</span>
+              <p class="mt-3 font-bold text-ivory" data-i18n="p4_title">Rujukan &amp; Jejaring Profesional</p>
+              <p class="mt-1 text-ivory/75" data-i18n="p4_desc">Menghubungkan kasus di luar kapasitas sebaya ke konselor profesional atau layanan terkait.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Katalog Modul Pelatihan & Pembinaan dengan Filter Kategori -->
+      <section id="katalog-program" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-aos="fade-up">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-gold-dark" data-i18n="mod_kicker">Kurikulum &amp; Kegiatan</span>
+            <h2 class="mt-1 font-display text-3xl sm:text-4xl font-bold text-navy" data-i18n="mod_title">
+              6 Modul Pelatihan &amp; Pembinaan Konselor Sebaya
+            </h2>
+          </div>
+
+          <!-- Tombol Filter -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter modul dan layanan">
+            <button type="button" data-filter="all" class="tab-btn active rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition" data-i18n="flt_all">
+              Semua
+            </button>
+            <button type="button" data-filter="pelatihan" class="tab-btn rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition" data-i18n="flt_basic">
+              Pelatihan Dasar
+            </button>
+            <button type="button" data-filter="pembinaan" class="tab-btn rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition" data-i18n="flt_supervision">
+              Pembinaan &amp; Supervisi
+            </button>
+            <button type="button" data-filter="edukasi" class="tab-btn rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition" data-i18n="flt_edu">
+              Edukasi &amp; Rujukan
+            </button>
+          </div>
+        </div>
+
+        <div id="program-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article data-category="pelatihan" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900" data-i18n="flt_basic">Pelatihan Dasar</span>
+              <span class="text-xs font-semibold text-navy/60" data-i18n="m1_meta">Komunikasi Inti</span>
+            </div>
+            <h3 class="mt-4 font-display text-2xl font-bold text-navy" data-i18n="m1_title">Mendengarkan Aktif &amp; Empati</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy/75" data-i18n="m1_desc">
+              Latihan menangkap pesan verbal maupun nonverbal tanpa menghakimi, merangkum inti cerita, dan membangun rasa aman saat sesi berbagi sebaya.
+            </p>
+          </article>
+
+          <article data-category="pelatihan" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900" data-i18n="flt_basic">Pelatihan Dasar</span>
+              <span class="text-xs font-semibold text-navy/60" data-i18n="m2_meta">Kode Etik</span>
+            </div>
+            <h3 class="mt-4 font-display text-2xl font-bold text-navy" data-i18n="m2_title">Etika Konselor Sebaya &amp; Batasan Peran</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy/75" data-i18n="m2_desc">
+              Pemahaman prinsip kerahasiaan, kesukarelaan, batasan kompetensi konselor sebaya, serta kapan harus melibatkan pembina atau ahli.
+            </p>
+          </article>
+
+          <article data-category="pembinaan" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-rose-100 px-3 py-1 text-xs font-bold text-rose-900" data-i18n="flt_supervision">Pembinaan &amp; Supervisi</span>
+              <span class="text-xs font-semibold text-navy/60" data-i18n="m3_meta">Pendampingan Kasus</span>
+            </div>
+            <h3 class="mt-4 font-display text-2xl font-bold text-navy" data-i18n="m3_title">Supervisi Kelompok &amp; Debriefing</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy/75" data-i18n="m3_desc">
+              Forum pembinaan berkala untuk meninjau jalannya pendampingan, meluruskan strategi komunikasi, dan mencegah kelelahan emosional.
+            </p>
+          </article>
+
+          <article data-category="pembinaan" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-rose-100 px-3 py-1 text-xs font-bold text-rose-900" data-i18n="flt_supervision">Pembinaan &amp; Supervisi</span>
+              <span class="text-xs font-semibold text-navy/60" data-i18n="m4_meta">Kemandirian Diri</span>
+            </div>
+            <h3 class="mt-4 font-display text-2xl font-bold text-navy" data-i18n="m4_title">Manajemen Stres &amp; Self-Care Konselor</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy/75" data-i18n="m4_desc">
+              Pembekalan teknik pemulihan emosi, pengelolaan beban akademik/aktivitas, serta pemeliharaan batasan sehat bagi konselor sebaya.
+            </p>
+          </article>
+
+          <article data-category="edukasi" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900" data-i18n="flt_edu">Edukasi &amp; Rujukan</span>
+              <span class="text-xs font-semibold text-navy/60" data-i18n="m5_meta">Preventif</span>
+            </div>
+            <h3 class="mt-4 font-display text-2xl font-bold text-navy" data-i18n="m5_title">Kampanye Kesehatan Mental &amp; Relasi Sebaya</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy/75" data-i18n="m5_desc">
+              Penyelenggaraan diskusi tematik, lokakarya ringan, dan media edukasi sebaya mengenai adaptasi lingkungan, manajemen emosi, dan komunikasi sehat.
+            </p>
+          </article>
+
+          <article data-category="edukasi" class="program-card rounded-2xl border border-navy/10 bg-white/90 p-6 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900" data-i18n="flt_edu">Edukasi &amp; Rujukan</span>
+              <span class="text-xs font-semibold text-navy/60" data-i18n="m6_meta">Protokol Aman</span>
+            </div>
+            <h3 class="mt-4 font-display text-2xl font-bold text-navy" data-i18n="m6_title">Alur Rujukan &amp; Tanggap Darurat</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy/75" data-i18n="m6_desc">
+              Panduan praktis mengidentifikasi situasi berisiko tinggi dan meneruskan rujukan secara cepat serta aman kepada pembina atau layanan profesional.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Alur Pelatihan & Pembinaan Konselor Sebaya -->
+      <section id="alur-pembinaan" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="rounded-3xl bg-royal-900 p-8 sm:p-12 text-ivory shadow-xl" data-aos="fade-up">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-400" data-i18n="flow_kicker">Tahapan Berjenjang</span>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold" data-i18n="flow_title">Alur Pelatihan &amp; Pembinaan Konselor Sebaya</h2>
+          </div>
+
+          <div class="mt-10 grid gap-6 md:grid-cols-4">
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <span class="font-display text-3xl font-bold text-gold-400">1</span>
+              <h3 class="mt-2 font-bold text-ivory" data-i18n="f1_title">Pendaftaran &amp; Seleksi</h3>
+              <p class="mt-1.5 text-sm text-ivory/75" data-i18n="f1_desc">Menjaring calon konselor sebaya yang berkomitmen, terbuka, dan menjunjung etika.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <span class="font-display text-3xl font-bold text-gold-400">2</span>
+              <h3 class="mt-2 font-bold text-ivory" data-i18n="f2_title">Pelatihan Modul</h3>
+              <p class="mt-1.5 text-sm text-ivory/75" data-i18n="f2_desc">Mengikuti pelatihan keterampilan dasar konseling sebaya dan simulasi kasus.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <span class="font-display text-3xl font-bold text-gold-400">3</span>
+              <h3 class="mt-2 font-bold text-ivory" data-i18n="f3_title">Praktik Terbimbing</h3>
+              <p class="mt-1.5 text-sm text-ivory/75" data-i18n="f3_desc">Melakukan pendampingan sebaya awal di bawah supervisi pembina UPPKS.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <span class="font-display text-3xl font-bold text-gold-400">4</span>
+              <h3 class="mt-2 font-bold text-ivory" data-i18n="f4_title">Pembinaan Lanjutan</h3>
+              <p class="mt-1.5 text-sm text-ivory/75" data-i18n="f4_desc">Evaluasi berkala, penguatan kapasitas tematik, dan pengayaan materi lanjutan.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SECTION: PENGUMUMAN HASIL SELEKSI UPPKS                               -->
+      <!-- ===================================================================== -->
+      <section id="pengumuman-seleksi" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="rounded-3xl bg-white/85 backdrop-blur-[2px] border border-gray-200 p-8 sm:p-12 shadow-card" data-aos="fade-up">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-gray-100 pb-8">
+            <div>
+              <span class="bg-gold/20 text-navy text-xs font-extrabold px-4 py-1.5 rounded-full border border-gold/50 inline-block" data-i18n="ann_badge">
+                📢 Informasi Resmi Anggota Baru
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-3" data-i18n="ann_title">
+                Pengumuman Hasil Seleksi UPPKS
+              </h2>
+              <p class="text-gray-600 text-sm sm:text-base mt-2 max-w-2xl" data-i18n="ann_desc">
+                Daftar nama peserta yang dinyatakan lolos seleksi administrasi dan wawancara UPPKS SMAS Al-Fityan School Medan.
+              </p>
+            </div>
+            <div class="text-xs font-semibold text-navy/70 bg-navy-soft px-4 py-2.5 rounded-xl border border-navy/10">
+              <span data-i18n="ann_status_label">Status:</span> <span id="seleksi-status-badge" class="text-navy font-extrabold">Siap Diperbarui Pengurus</span>
+            </div>
+          </div>
+
+          <!-- Pencarian & Filter Bidang -->
+          <div class="mt-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+            <div class="relative flex-1 max-w-md">
+              <i class="fa-solid fa-magnifying-glass text-gray-400 absolute left-4 top-1/2 -translate-y-1/2 text-sm"></i>
+              <input
+                type="text"
+                id="cari-peserta-seleksi"
+                data-i18n-placeholder="ann_search"
+                placeholder="Cari nama atau kelas (contoh: X, XI, Aisyah)..."
+                class="w-full rounded-xl border border-gray-200 bg-gray-50/80 pl-10 pr-4 py-2.5 text-sm text-navy focus:border-gold focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter bidang pengumuman seleksi">
+              <button type="button" data-seleksi-filter="all" class="seleksi-tab tab-btn active rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition" data-i18n="div_all">
+                Semua Bidang
+              </button>
+              <button type="button" data-seleksi-filter="Media" class="seleksi-tab tab-btn rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition" data-i18n="div_media">
+                Media
+              </button>
+              <button type="button" data-seleksi-filter="Humas" class="seleksi-tab tab-btn rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition" data-i18n="div_humas">
+                Humas
+              </button>
+              <button type="button" data-seleksi-filter="Pelatihan & Pembinaan" class="seleksi-tab tab-btn rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy transition" data-i18n="div_training">
+                Pelatihan &amp; Pembinaan
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid Daftar Hasil Seleksi -->
+          <div id="seleksi-list-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+          <!-- Catatan Langkah Selanjutnya -->
+          <div class="mt-8 rounded-2xl bg-navy-soft/80 border border-navy/10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="text-xs sm:text-sm text-navy/85 leading-relaxed" data-i18n="ann_note">
+              Catatan Orientasi: Peserta yang tercantum di atas diharapkan memantau informasi orientasi anggota baru dan konfirmasi melalui kanal resmi pembina/pengurus UPPKS.
+            </div>
+            <a href="https://forms.gle/MYV9UsqKePXuBCHD7" target="_blank" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-xs font-bold text-gold hover:bg-navy-light transition">
+              <i class="fa-solid fa-file-lines"></i>
+              <span data-i18n="ann_form_btn">Form Pendaftaran</span>
             </a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- QnA Section -->
-    <section id="qna" class="py-20 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
-      <div class="text-center mb-12" data-aos="fade-up">
-        <span class="text-gold-dark text-xs font-extrabold tracking-widest uppercase">Informasi &amp; Tanya Jawab</span>
-        <h2 class="text-3xl font-extrabold text-navy mt-2">QnA (Frequently Asked Questions)</h2>
-        <div class="w-16 h-1 bg-gold mx-auto mt-3 rounded-full"></div>
-      </div>
-
-      <div class="space-y-4" data-aos="fade-up" data-aos-delay="100">
-        <div class="modern-card rounded-2xl overflow-hidden">
-          <button onclick="toggleQna(1)" class="w-full flex justify-between items-center p-5 text-left font-bold text-navy hover:bg-gray-50 transition">
-            <span>Apa itu UPPKS dan siapa saja yang bisa bergabung?</span>
-            <i id="icon-1" class="fa-solid fa-chevron-down text-gold-dark transition-transform duration-300"></i>
-          </button>
-          <div id="content-1" class="hidden p-5 text-gray-600 text-sm leading-relaxed bg-gray-50/50 border-t border-gray-100">
-            UPPKS adalah Unit Pelatihan dan Pembinaan Konselor Sebaya di SMAS Al-Fityan School Medan. Organisasi ini terbuka bagi seluruh siswa aktif yang ingin melatih kepemimpinan, konseling sebaya, kreativitas media, serta kehumasan.
+      <!-- Teman Cerita Section -->
+      <section id="temancerita" class="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="bg-gradient-to-br from-navy via-navy-light to-navy-dark text-white rounded-3xl p-8 sm:p-14 shadow-2xl relative overflow-hidden border border-gold/30" data-aos="zoom-in" data-aos-duration="800">
+          <div class="absolute -right-8 -bottom-8 text-white/5 text-9xl pointer-events-none">
+            <i class="fa-solid fa-comments"></i>
+          </div>
+          <div class="relative z-10 space-y-6 text-center max-w-2xl mx-auto">
+            <span class="bg-gold/20 text-gold-light text-xs font-bold px-4 py-1.5 rounded-full border border-gold/40 inline-block" data-i18n="tc_badge">
+              💬 Layanan Curhat &amp; Konseling Sebaya
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold">Teman Cerita UPPKS</h2>
+            <p class="text-gray-200 text-sm sm:text-base leading-relaxed" data-i18n="tc_desc">
+              Punya masalah akademik, stres tugas, atau butuh teman untuk berbagi cerita? Jangan dipendam sendiri. Kirim pesan lewat DM Instagram kami, dan kami siap mendengar dengan penuh empati serta kerahasiaan terjamin 100%.
+            </p>
+            <div class="pt-3 flex justify-center">
+              <a href="https://instagram.com/uppks_afisme" target="_blank" class="bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white font-bold px-8 py-4 rounded-full shadow-lg hover:scale-105 transition duration-300 flex items-center justify-center gap-2.5 text-sm sm:text-base">
+                <i class="fa-brands fa-instagram text-xl"></i>
+                <span>DM Instagram @uppks_afisme</span>
+              </a>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="modern-card rounded-2xl overflow-hidden">
-          <button onclick="toggleQna(2)" class="w-full flex justify-between items-center p-5 text-left font-bold text-navy hover:bg-gray-50 transition">
-            <span>Apakah curhat di Teman Cerita dijamin rahasia?</span>
-            <i id="icon-2" class="fa-solid fa-chevron-down text-gold-dark transition-transform duration-300"></i>
-          </button>
-          <div id="content-2" class="hidden p-5 text-gray-600 text-sm leading-relaxed bg-gray-50/50 border-t border-gray-100">
-            Tentu saja! Confidentiality (kerahasiaan) adalah salah satu pilar utama kami. Privasi dan masalah yang kamu ceritakan aman dan dipegang teguh oleh konselor sebaya serta pembina pendamping.
+      <!-- QnA Section -->
+      <section id="qna" class="py-20 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <span class="text-gold-dark text-xs font-extrabold tracking-widest uppercase" data-i18n="qna_kicker">Informasi &amp; Tanya Jawab</span>
+          <h2 class="text-3xl font-extrabold text-navy mt-2">QnA</h2>
+          <div class="w-16 h-1 bg-gold mx-auto mt-3 rounded-full"></div>
+        </div>
+
+        <div class="space-y-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="modern-card rounded-2xl overflow-hidden">
+            <button onclick="toggleQna(1)" class="w-full flex justify-between items-center p-5 text-left font-bold text-navy hover:bg-gray-50 transition">
+              <span data-i18n="q1_title">Apa itu UPPKS dan siapa saja yang bisa bergabung?</span>
+              <i id="icon-1" class="fa-solid fa-chevron-down text-gold-dark transition-transform duration-300"></i>
+            </button>
+            <div id="content-1" class="hidden p-5 text-gray-600 text-sm leading-relaxed bg-gray-50/50 border-t border-gray-100" data-i18n="q1_desc">
+              UPPKS adalah Unit Pelatihan dan Pembinaan Konselor Sebaya di SMAS Al-Fityan School Medan. Organisasi ini terbuka bagi seluruh siswa aktif yang ingin melatih kepemimpinan, konseling sebaya, kreativitas media, serta kehumasan.
+            </div>
+          </div>
+
+          <div class="modern-card rounded-2xl overflow-hidden">
+            <button onclick="toggleQna(2)" class="w-full flex justify-between items-center p-5 text-left font-bold text-navy hover:bg-gray-50 transition">
+              <span data-i18n="q2_title">Apakah curhat di Teman Cerita dijamin rahasia?</span>
+              <i id="icon-2" class="fa-solid fa-chevron-down text-gold-dark transition-transform duration-300"></i>
+            </button>
+            <div id="content-2" class="hidden p-5 text-gray-600 text-sm leading-relaxed bg-gray-50/50 border-t border-gray-100" data-i18n="q2_desc">
+              Tentu saja! Confidentiality (kerahasiaan) adalah salah satu pilar utama kami. Privasi dan masalah yang kamu ceritakan aman dan dipegang teguh oleh konselor sebaya serta pembina pendamping.
+            </div>
+          </div>
+
+          <div class="modern-card rounded-2xl overflow-hidden">
+            <button onclick="toggleQna(3)" class="w-full flex justify-between items-center p-5 text-left font-bold text-navy hover:bg-gray-50 transition">
+              <span data-i18n="q3_title">Bagaimana alur seleksi pendaftaran anggota baru UPPKS?</span>
+              <i id="icon-3" class="fa-solid fa-chevron-down text-gold-dark transition-transform duration-300"></i>
+            </button>
+            <div id="content-3" class="hidden p-5 text-gray-600 text-sm leading-relaxed bg-gray-50/50 border-t border-gray-100" data-i18n="q3_desc">
+              Alurnya sangat mudah: 1) Isi formulir pendaftaran online via Google Form, 2) Ikuti seleksi wawancara singkat sesuai bidang pilihanmu, 3) Cek hasil seleksi di halaman pengumuman &amp; ikuti orientasi anggota baru!
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="modern-card rounded-2xl overflow-hidden">
-          <button onclick="toggleQna(3)" class="w-full flex justify-between items-center p-5 text-left font-bold text-navy hover:bg-gray-50 transition">
-            <span>Bagaimana alur seleksi pendaftaran anggota baru UPPKS?</span>
-            <i id="icon-3" class="fa-solid fa-chevron-down text-gold-dark transition-transform duration-300"></i>
-          </button>
-          <div id="content-3" class="hidden p-5 text-gray-600 text-sm leading-relaxed bg-gray-50/50 border-t border-gray-100">
-            Alurnya sangat mudah: 1) Isi formulir pendaftaran online via Google Form, 2) Ikuti seleksi wawancara singkat sesuai bidang pilihanmu, 3) Cek hasil seleksi di halaman pengumuman &amp; ikuti orientasi anggota baru!
+      <!-- Open Recruitment Section -->
+      <section id="pendaftaran" class="py-20 bg-white/75 backdrop-blur-[2px] border-t border-gray-200 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center space-y-6" data-aos="zoom-in" data-aos-duration="800">
+          <span class="bg-gold/20 text-navy text-xs font-extrabold px-4 py-1.5 rounded-full border border-gold/50 inline-block">
+            🚀 Open Recruitment 2027 / 2028
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy" data-i18n="rec_title">Bergabung Bersama Kami di UPPKS</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed" data-i18n="rec_desc">
+            Pilih bidang pengembangan bakatmu (Media, Humas, atau Pelatihan &amp; Pembinaan). Pendaftaran resmi dilakukan langsung melalui Google Form UPPKS SMAS Al-Fityan School Medan.
+          </p>
+          <div class="pt-4">
+            <a href="https://forms.gle/MYV9UsqKePXuBCHD7" target="_blank" class="inline-flex items-center gap-3 bg-navy text-gold font-bold px-10 py-4 rounded-full shadow-xl hover:bg-navy-light transition transform hover:-translate-y-0.5 text-base sm:text-lg border border-gold/40">
+              <i class="fa-solid fa-file-lines"></i>
+              <span data-i18n="rec_btn">Buka Formulir Pendaftaran (Google Form)</span>
+            </a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Open Recruitment Section (Pendaftaran via Google Form Resmi) -->
-    <section id="pendaftaran" class="py-20 bg-white/75 backdrop-blur-[2px] border-t border-gray-200 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-4xl mx-auto text-center space-y-6" data-aos="zoom-in" data-aos-duration="800">
-        <span class="bg-gold/20 text-navy text-xs font-extrabold px-4 py-1.5 rounded-full border border-gold/50 inline-block">
-          🚀 Open Recruitment 2027 / 2028
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy">Bergabung Bersama Kami di UPPKS</h2>
-        <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-          Pilih bidang pengembangan bakatmu (Media, Humas, atau Pelatihan &amp; Pembinaan). Pendaftaran resmi dilakukan langsung melalui Google Form UPPKS SMAS Al-Fityan School Medan.
-        </p>
-        <div class="pt-4">
-          <a href="https://forms.gle/MYV9UsqKePXuBCHD7" target="_blank" class="inline-flex items-center gap-3 bg-navy text-gold font-bold px-10 py-4 rounded-full shadow-xl hover:bg-navy-light transition transform hover:-translate-y-0.5 text-base sm:text-lg border border-gold/40">
-            <i class="fa-solid fa-file-lines"></i>
-            <span>Buka Formulir Pendaftaran (Google Form)</span>
-          </a>
+      <!-- Footer -->
+      <footer class="bg-navy-dark text-white py-10 text-center border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+          <p class="text-sm font-bold text-white tracking-wider">UPPKS SMAS AL-FITYAN SCHOOL MEDAN</p>
+          <p class="text-xs text-gold">Competence • Responsiveness • Professionalism • Confidentiality (Amanah)</p>
+          <p class="text-xs text-gray-400 pt-2" data-i18n="footer_copy">© 2026 UPPKS SMAS Al-Fityan School Medan. Seluruh Hak Cipta Dilindungi.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-navy-dark text-white py-10 text-center border-t border-white/10">
-      <div class="max-w-7xl mx-auto px-4 space-y-2">
-        <p class="text-sm font-bold text-white tracking-wider">UPPKS SMAS AL-FITYAN SCHOOL MEDAN</p>
-        <p class="text-xs text-gold">Competence • Responsiveness • Professionalism • Confidentiality (Amanah)</p>
-        <p class="text-xs text-gray-400 pt-2">© 2026 UPPKS SMAS Al-Fityan School Medan. All Rights Reserved.</p>
-      </div>
-    </footer>
+      </footer>
+    </main>
   </div>
 
-  <!-- TOMBOL PINTASAN CEPAT (QUICK JUMP) -->
+  <!-- TOMBOL PINTASAN CEPAT & KONTROL MUSIK LOFI -->
   <div id="quick-jump-fab" class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5 opacity-0 pointer-events-none translate-y-3">
+    <!-- Menu Musik tepat di atas Teman Cerita -->
+    <div id="music-dock-group" class="music-group relative flex items-center gap-2">
+      <div
+        id="music-dock-panel"
+        class="opacity-0 pointer-events-none translate-x-2 scale-95 flex items-center gap-1.5 rounded-full bg-navy-dark/95 text-white border border-gold/40 px-3 py-1.5 shadow-xl backdrop-blur-md"
+      >
+        <button
+          type="button"
+          id="btn-music-pause"
+          class="w-8 h-8 rounded-full bg-gold text-navy hover:bg-gold-light transition flex items-center justify-center text-xs font-bold"
+          aria-label="Putar atau jeda musik"
+          title="Putar / Jeda"
+        >
+          <i id="icon-music-pause" class="fa-solid fa-play"></i>
+        </button>
+        <button
+          type="button"
+          id="btn-music-skip"
+          class="w-8 h-8 rounded-full bg-white/10 text-gold-light hover:bg-white/20 transition flex items-center justify-center text-xs"
+          aria-label="Skip ke bagian berikutnya"
+          title="Skip (+15 detik / ulang)"
+        >
+          <i class="fa-solid fa-forward-step"></i>
+        </button>
+        <button
+          type="button"
+          id="btn-music-mute"
+          class="w-8 h-8 rounded-full bg-white/10 text-gray-200 hover:bg-white/20 transition flex items-center justify-center text-xs"
+          aria-label="Bisukan atau aktifkan suara"
+          title="Mute / Unmute"
+        >
+          <i id="icon-music-mute" class="fa-solid fa-volume-high"></i>
+        </button>
+        <input
+          type="range"
+          id="music-volume-slider"
+          min="0"
+          max="100"
+          value="30"
+          aria-label="Atur volume musik"
+          title="Volume"
+          class="w-16 accent-gold cursor-pointer h-1.5 rounded-lg bg-white/20"
+        />
+      </div>
+
+      <button
+        type="button"
+        id="btn-music-main"
+        class="inline-flex items-center gap-2 rounded-full bg-navy-light text-gold-light border border-gold/45 px-4 py-2.5 text-xs font-extrabold shadow-lg hover:bg-navy transition"
+        aria-expanded="false"
+        aria-label="Menu musik lofi"
+      >
+        <i id="icon-music-main" class="fa-solid fa-music"></i>
+        <span id="text-music-main" data-i18n="music_btn">Musik</span>
+      </button>
+    </div>
+
+    <!-- Menu Teman Cerita -->
     <a
       href="#temancerita"
       class="inline-flex items-center gap-2 rounded-full bg-navy text-gold border border-gold/40 px-4 py-2.5 text-xs font-extrabold shadow-lg hover:bg-navy-light transition"
@@ -1264,14 +1424,18 @@
       <i class="fa-solid fa-comments"></i>
       <span>Teman Cerita</span>
     </a>
+
+    <!-- Menu Pengumuman -->
     <a
       href="#pengumuman-seleksi"
       class="inline-flex items-center gap-2 rounded-full bg-white text-navy border border-gray-200 px-4 py-2 text-xs font-bold shadow-md hover:border-gold transition"
       title="Loncat ke Pengumuman Seleksi"
     >
       <i class="fa-solid fa-bullhorn text-gold-dark"></i>
-      <span>Pengumuman</span>
+      <span data-i18n="nav_ann">Pengumuman</span>
     </a>
+
+    <!-- Tombol Kembali ke Atas -->
     <button
       type="button"
       onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
@@ -1283,6 +1447,9 @@
     </button>
   </div>
 
+  <!-- File Audio Lofi -->
+  <audio id="lofi-audio" src="velariomusic-lofi-chill-581723.mp3" loop preload="auto"></audio>
+
   <!-- Scripts -->
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>
@@ -1292,6 +1459,544 @@
       duration: 800,
       easing: 'ease-out-cubic'
     });
+
+    /* Sistem Multi-Bahasa: ID, EN, AR (Nama brand & istilah tetap dipertahankan) */
+    const TRANSLATIONS = {
+      id: {
+        splash_skip: 'Lewati →',
+        splash_sub: 'Unit Pelatihan dan Pembinaan Konselor Sebaya • SMAS Al-Fityan School Medan',
+        nav_home: 'Beranda',
+        nav_edu: 'Ruang Edukasi',
+        nav_about: 'Profil & Modul',
+        nav_about_mobile: 'Profil & Modul Pembinaan',
+        nav_ann: 'Pengumuman',
+        nav_ann_mobile: 'Pengumuman Seleksi',
+        nav_cta: 'Daftar Sekarang',
+        nav_cta_mobile: 'Daftar Anggota Baru (Google Form)',
+        hero_badge: '✨ Unit Pelatihan dan Pembinaan Konselor Sebaya • Since 2022',
+        hero_desc: 'Membangun ruang sekolah yang aman, suportif, dan berempati melalui edukasi kesehatan mental, gerakan anti-bullying, pelatihan konselor sebaya, serta pendampingan yang terpercaya.',
+        hero_btn_ann: 'Pengumuman Seleksi',
+        scroll_down: 'Gulir ke Bawah',
+        menu_kicker: 'Layanan & Informasi',
+        menu_title: 'Menu Utama UPPKS',
+        card1_tag: 'Fitur Unggulan',
+        card1_desc: 'Wawasan kesehatan mental remaja, bahaya bullying, serta pembelajaran dari kasus nyata.',
+        read_more: 'Baca Selengkapnya',
+        card2_tag: 'Hasil Seleksi',
+        card2_title: 'Pengumuman UPPKS',
+        card2_desc: 'Cek daftar nama peserta yang diterima seleksi beserta bidang penempatan dan jadwal orientasi.',
+        card2_cta: 'Cek Pengumuman',
+        card3_tag: 'Konseling Sebaya',
+        card3_desc: 'Ruang berbagi cerita yang aman, bebas penghakiman, dan dijaga kerahasiaannya 100%.',
+        card3_cta: 'Mulai Cerita',
+        card4_tag: 'Rekrutmen Anggota',
+        card4_title: 'Daftar UPPKS',
+        card4_desc: 'Gabung bersama bidang Media, Humas, atau Pelatihan & Pembinaan periode 2027/2028.',
+        card4_cta: 'Isi Google Form',
+        edu_badge: '📚 Pusat Literasi & Kepedulian Siswa',
+        edu_desc: 'Memahami kesehatan mental dan dampak nyata perundungan adalah langkah awal menciptakan lingkungan sekolah yang saling menjaga.',
+        topic_1: 'Topik 01',
+        edu1_title: 'Menjaga Kesehatan Mental Remaja',
+        edu1_desc: 'Masa SMA penuh dengan dinamika akademik, pertemanan, dan pencarian jati diri. Merasa cemas, lelah, atau kewalahan adalah hal yang wajar—namun tidak boleh dibiarkan berlarut-larut tanpa dukungan.',
+        edu1_b1_title: 'Kenali Sinyal Kelelahan Emosional',
+        edu1_b1_desc: 'Perubahan pola tidur, sulit berkonsentrasi belajar, mudah tersinggung, atau keinginan menarik diri dari lingkungan sekitar.',
+        edu1_b2_title: 'Langkah Pemulihan Sederhana',
+        edu1_b2_desc: 'Berikan jeda istirahat dari layar gawai, atur prioritas tugas, dan ceritakan perasaanmu kepada orang tua, guru BK, atau konselor sebaya.',
+        topic_2: 'Topik 02',
+        edu2_title: 'Stop Bullying dalam Segala Bentuk',
+        edu2_desc: 'Bullying (perundungan) adalah tindakan agresif yang dilakukan secara berulang untuk menyakiti atau merendahkan orang lain yang dianggap lebih lemah. Sering kali, perundungan berawal dari hal yang dianggap "sekadar bercanda".',
+        bul1_title: '🗣️ Bullying Verbal',
+        bul1_desc: 'Mengejek fisik, memberi julukan buruk, menghina, atau mempermalukan di depan umum.',
+        bul2_title: '🚫 Bullying Sosial',
+        bul2_desc: 'Sengaja mengucilkan teman dari kelompok, menyebarkan gosip, atau merusak reputasi.',
+        bul3_title: '📱 Cyberbullying',
+        bul3_desc: 'Komentar jahat, penyebaran foto/aib tanpa izin, serta ancaman di media sosial.',
+        bul4_title: '🛡️ Jadilah Upstander',
+        bul4_desc: 'Jangan ikut menertawakan. Dampingi korban dan laporkan tindakan perundungan kepada pihak sekolah.',
+        case_badge: '📰 Sorotan Berita & Refleksi Kasus',
+        case_title: 'Belajar dari Kasus Perundungan Remaja (Kasus Silva)',
+        case_subbadge: 'Pelajaran Penting Bagi Pelajar',
+        case_p1: 'Berbagai pemberitaan nasional menyoroti kasus perundungan berat yang menimpa seorang pelajar bernama Silva, yang bermula dari konflik pertemanan dan tekanan lingkungan sebaya hingga berdampak fatal pada kondisi fisik dan psikologisnya.',
+        case_p2: 'Kasus tersebut menjadi pengingat keras bagi seluruh dunia pendidikan bahwa perundungan tidak pernah boleh dianggap remeh. Apa yang awalnya dianggap sebagai perselisihan biasa atau tekanan kelompok, jika dibiarkan tanpa kepedulian orang-orang di sekitar, dapat meninggalkan luka mendalam dan merenggut masa depan seseorang.',
+        case_quote: '"Satu ucapan yang menyakitkan atau sikap diam saat melihat teman ditindas bisa berdampak besar bagi hidup seseorang. Sebaliknya, satu uluran tangan dan kepedulian mampu menyelamatkan harapan mereka."',
+        case_lessons_title: '3 Pelajaran untuk Kita',
+        case_l1: 'Jangan Memendam Sendiri: Jika mengalami tekanan atau ancaman dari teman, segera ceritakan kepada orang tua, guru BK, atau konselor sebaya UPPKS.',
+        case_l2: 'Peka Terhadap Teman: Perhatikan teman di kelas yang tiba-tiba murung, takut ke sekolah, atau dijauhi. Tanyakan kabarnya dengan tulus.',
+        case_l3: 'Budaya Saling Menghargai: Jadikan SMAS Al-Fityan School Medan sebagai lingkungan ukhuwah yang bebas dari ejekan maupun kekerasan.',
+        about_kicker: 'Identitas & Standar Kerja',
+        about_title: 'Tentang UPPKS SMAS Al-Fityan School Medan',
+        ab1_title: '1. Apa itu UPPKS?',
+        ab1_desc: 'Unit Pelatihan dan Pembinaan Konselor Sebaya (UPPKS) adalah wadah resmi pengembangan diri, konseling sebaya, serta pusat dukungan psikososial dan kegiatan positif bagi seluruh siswa di sekolah.',
+        ab2_title: '2. Tujuan Utama',
+        ab2_desc: 'Menjadi jembatan empati yang membantu siswa mengatasi tantangan remaja, mengarahkan potensi positif, serta menciptakan lingkungan sekolah yang aman, suportif, dan kondusif untuk belajar.',
+        ab3_title: '3. 4 Pilar Organisasi',
+        ab3_desc: 'Berlandaskan pada prinsip Competence, Responsiveness, Professionalism, dan Confidentiality (menjaga kerahasiaan dan amanah setiap cerita siswa).',
+        pilar_kicker: 'Kerangka Pelatihan & Pendampingan',
+        pilar_title: '4 Pilar Pembinaan Konselor Sebaya UPPKS',
+        pilar_badge: 'Standar Aktif',
+        p1_title: 'Seleksi & Orientasi Dasar',
+        p1_desc: 'Membekali calon konselor sebaya dengan empati, batasan peran, dan etika kerahasiaan.',
+        p2_title: 'Pelatihan Keterampilan Konseling',
+        p2_desc: 'Latihan mendengarkan aktif, parafrasa, pertanyaan terbuka, dan fasilitasi diskusi sebaya.',
+        p3_title: 'Supervisi & Refleksi Rutin',
+        p3_desc: 'Sesi evaluasi kasus anonim bersama pembina untuk menjaga kualitas pendampingan.',
+        p4_title: 'Rujukan & Jejaring Profesional',
+        p4_desc: 'Menghubungkan kasus di luar kapasitas sebaya ke konselor profesional atau layanan terkait.',
+        mod_kicker: 'Kurikulum & Kegiatan',
+        mod_title: '6 Modul Pelatihan & Pembinaan Konselor Sebaya',
+        flt_all: 'Semua',
+        flt_basic: 'Pelatihan Dasar',
+        flt_supervision: 'Pembinaan & Supervisi',
+        flt_edu: 'Edukasi & Rujukan',
+        m1_meta: 'Komunikasi Inti',
+        m1_title: 'Mendengarkan Aktif & Empati',
+        m1_desc: 'Latihan menangkap pesan verbal maupun nonverbal tanpa menghakimi, merangkum inti cerita, dan membangun rasa aman saat sesi berbagi sebaya.',
+        m2_meta: 'Kode Etik',
+        m2_title: 'Etika Konselor Sebaya & Batasan Peran',
+        m2_desc: 'Pemahaman prinsip kerahasiaan, kesukarelaan, batasan kompetensi konselor sebaya, serta kapan harus melibatkan pembina atau ahli.',
+        m3_meta: 'Pendampingan Kasus',
+        m3_title: 'Supervisi Kelompok & Debriefing',
+        m3_desc: 'Forum pembinaan berkala untuk meninjau jalannya pendampingan, meluruskan strategi komunikasi, dan mencegah kelelahan emosional.',
+        m4_meta: 'Kemandirian Diri',
+        m4_title: 'Manajemen Stres & Self-Care Konselor',
+        m4_desc: 'Pembekalan teknik pemulihan emosi, pengelolaan beban akademik/aktivitas, serta pemeliharaan batasan sehat bagi konselor sebaya.',
+        m5_meta: 'Preventif',
+        m5_title: 'Kampanye Kesehatan Mental & Relasi Sebaya',
+        m5_desc: 'Penyelenggaraan diskusi tematik, lokakarya ringan, dan media edukasi sebaya mengenai adaptasi lingkungan, manajemen emosi, dan komunikasi sehat.',
+        m6_meta: 'Protokol Aman',
+        m6_title: 'Alur Rujukan & Tanggap Darurat',
+        m6_desc: 'Panduan praktis mengidentifikasi situasi berisiko tinggi dan meneruskan rujukan secara cepat serta aman kepada pembina atau layanan profesional.',
+        flow_kicker: 'Tahapan Berjenjang',
+        flow_title: 'Alur Pelatihan & Pembinaan Konselor Sebaya',
+        f1_title: 'Pendaftaran & Seleksi',
+        f1_desc: 'Menjaring calon konselor sebaya yang berkomitmen, terbuka, dan menjunjung etika.',
+        f2_title: 'Pelatihan Modul',
+        f2_desc: 'Mengikuti pelatihan keterampilan dasar konseling sebaya dan simulasi kasus.',
+        f3_title: 'Praktik Terbimbing',
+        f3_desc: 'Melakukan pendampingan sebaya awal di bawah supervisi pembina UPPKS.',
+        f4_title: 'Pembinaan Lanjutan',
+        f4_desc: 'Evaluasi berkala, penguatan kapasitas tematik, dan pengayaan materi lanjutan.',
+        ann_badge: '📢 Informasi Resmi Anggota Baru',
+        ann_title: 'Pengumuman Hasil Seleksi UPPKS',
+        ann_desc: 'Daftar nama peserta yang dinyatakan lolos seleksi administrasi dan wawancara UPPKS SMAS Al-Fityan School Medan.',
+        ann_status_label: 'Status:',
+        ann_search: 'Cari nama atau kelas (contoh: X, XI, Aisyah)...',
+        div_all: 'Semua Bidang',
+        div_media: 'Media',
+        div_humas: 'Humas',
+        div_training: 'Pelatihan & Pembinaan',
+        ann_note: 'Catatan Orientasi: Peserta yang tercantum di atas diharapkan memantau informasi orientasi anggota baru dan konfirmasi melalui kanal resmi pembina/pengurus UPPKS.',
+        ann_form_btn: 'Form Pendaftaran',
+        tc_badge: '💬 Layanan Curhat & Konseling Sebaya',
+        tc_desc: 'Punya masalah akademik, stres tugas, atau butuh teman untuk berbagi cerita? Jangan dipendam sendiri. Kirim pesan lewat DM Instagram kami, dan kami siap mendengar dengan penuh empati serta kerahasiaan terjamin 100%.',
+        qna_kicker: 'Informasi & Tanya Jawab',
+        q1_title: 'Apa itu UPPKS dan siapa saja yang bisa bergabung?',
+        q1_desc: 'UPPKS adalah Unit Pelatihan dan Pembinaan Konselor Sebaya di SMAS Al-Fityan School Medan. Organisasi ini terbuka bagi seluruh siswa aktif yang ingin melatih kepemimpinan, konseling sebaya, kreativitas media, serta kehumasan.',
+        q2_title: 'Apakah curhat di Teman Cerita dijamin rahasia?',
+        q2_desc: 'Tentu saja! Confidentiality (kerahasiaan) adalah salah satu pilar utama kami. Privasi dan masalah yang kamu ceritakan aman dan dipegang teguh oleh konselor sebaya serta pembina pendamping.',
+        q3_title: 'Bagaimana alur seleksi pendaftaran anggota baru UPPKS?',
+        q3_desc: 'Alurnya sangat mudah: 1) Isi formulir pendaftaran online via Google Form, 2) Ikuti seleksi wawancara singkat sesuai bidang pilihanmu, 3) Cek hasil seleksi di halaman pengumuman & ikuti orientasi anggota baru!',
+        rec_title: 'Bergabung Bersama Kami di UPPKS',
+        rec_desc: 'Pilih bidang pengembangan bakatmu (Media, Humas, atau Pelatihan & Pembinaan). Pendaftaran resmi dilakukan langsung melalui Google Form UPPKS SMAS Al-Fityan School Medan.',
+        rec_btn: 'Buka Formulir Pendaftaran (Google Form)',
+        footer_copy: '© 2026 UPPKS SMAS Al-Fityan School Medan. Seluruh Hak Cipta Dilindungi.',
+        music_btn: 'Musik',
+        item_accepted: 'Diterima • Menunggu info orientasi anggota baru.',
+        item_not_found: 'Nama atau kata kunci tidak ditemukan pada daftar hasil seleksi.',
+        item_not_found_sub: 'Pastikan ejaan nama sudah sesuai atau periksa kembali pembaruan pengumuman resmi UPPKS.'
+      },
+      en: {
+        splash_skip: 'Skip →',
+        splash_sub: 'Peer Counselor Training & Coaching Unit • SMAS Al-Fityan School Medan',
+        nav_home: 'Home',
+        nav_edu: 'Education Hub',
+        nav_about: 'Profile & Modules',
+        nav_about_mobile: 'Profile & Coaching Modules',
+        nav_ann: 'Announcements',
+        nav_ann_mobile: 'Selection Announcements',
+        nav_cta: 'Apply Now',
+        nav_cta_mobile: 'New Member Registration (Google Form)',
+        hero_badge: '✨ Peer Counselor Training & Coaching Unit • Since 2022',
+        hero_desc: 'Building a safe, supportive, and empathetic school environment through mental health education, anti-bullying action, peer counselor training, and trusted support.',
+        hero_btn_ann: 'Selection Announcements',
+        scroll_down: 'Scroll Down',
+        menu_kicker: 'Services & Information',
+        menu_title: 'UPPKS Main Menu',
+        card1_tag: 'Featured Section',
+        card1_desc: 'Insights on teen mental health, bullying awareness, and lessons from real-life cases.',
+        read_more: 'Read More',
+        card2_tag: 'Selection Results',
+        card2_title: 'UPPKS Announcements',
+        card2_desc: 'Check accepted applicants along with their assigned divisions and orientation schedule.',
+        card2_cta: 'View Announcements',
+        card3_tag: 'Peer Counseling',
+        card3_desc: 'A safe, non-judgmental space to share stories with 100% confidentiality.',
+        card3_cta: 'Start Sharing',
+        card4_tag: 'Member Recruitment',
+        card4_title: 'Join UPPKS',
+        card4_desc: 'Join Media, Public Relations (Humas), or Training & Coaching for the 2027/2028 term.',
+        card4_cta: 'Open Google Form',
+        edu_badge: '📚 Student Literacy & Care Center',
+        edu_desc: 'Understanding mental health and the real impact of bullying is the first step toward a caring school community.',
+        topic_1: 'Topic 01',
+        edu1_title: 'Caring for Teen Mental Health',
+        edu1_desc: 'High school brings academic pressure, friendships, and self-discovery. Feeling anxious, tired, or overwhelmed is normal—yet should not be left unsupported.',
+        edu1_b1_title: 'Recognize Signs of Emotional Fatigue',
+        edu1_b1_desc: 'Changes in sleep patterns, difficulty focusing on studies, irritability, or withdrawing from peers.',
+        edu1_b2_title: 'Simple Recovery Steps',
+        edu1_b2_desc: 'Take screen breaks, prioritize tasks, and talk to parents, guidance counselors, or peer counselors.',
+        topic_2: 'Topic 02',
+        edu2_title: 'Stop Bullying in All Forms',
+        edu2_desc: 'Bullying is repeated aggressive behavior intended to hurt or belittle someone perceived as weaker. It often starts as something dismissed as "just joking".',
+        bul1_title: '🗣️ Verbal Bullying',
+        bul1_desc: 'Mocking appearance, name-calling, insulting, or humiliating someone in public.',
+        bul2_title: '🚫 Social Bullying',
+        bul2_desc: 'Intentionally excluding peers from a group, spreading rumors, or damaging reputation.',
+        bul3_title: '📱 Cyberbullying',
+        bul3_desc: 'Mean comments, sharing photos/personal info without consent, and online threats.',
+        bul4_title: '🛡️ Be an Upstander',
+        bul4_desc: 'Do not laugh along. Support the victim and report bullying to school authorities.',
+        case_badge: '📰 News Highlight & Case Reflection',
+        case_title: 'Lessons from Teen Bullying Cases (Silva Case)',
+        case_subbadge: 'Key Lessons for Students',
+        case_p1: 'National news reports have highlighted a severe bullying case involving a student named Silva, starting from peer conflict and group pressure and leading to serious physical and psychological harm.',
+        case_p2: 'This case serves as a strong reminder for education communities that bullying must never be taken lightly. What starts as ordinary conflict or peer pressure can leave deep scars and harm a student’s future if left unaddressed.',
+        case_quote: '"A hurtful word or silence when a peer is mistreated can deeply affect someone’s life. Conversely, a helping hand and genuine care can restore hope."',
+        case_lessons_title: '3 Lessons for Us',
+        case_l1: 'Do Not Bottle It Up: If you face pressure or threats from peers, talk to parents, guidance counselors, or UPPKS peer counselors.',
+        case_l2: 'Stay Attentive to Peers: Notice classmates who suddenly seem sad, afraid of school, or isolated, and check in sincerely.',
+        case_l3: 'Culture of Mutual Respect: Keep SMAS Al-Fityan School Medan a warm community free from mockery and violence.',
+        about_kicker: 'Identity & Work Standards',
+        about_title: 'About UPPKS SMAS Al-Fityan School Medan',
+        ab1_title: '1. What is UPPKS?',
+        ab1_desc: 'The Peer Counselor Training and Coaching Unit (UPPKS) is an official student platform for self-growth, peer counseling, psychosocial support, and positive school initiatives.',
+        ab2_title: '2. Main Objective',
+        ab2_desc: 'To act as an empathetic bridge helping students navigate adolescent challenges, channel positive potential, and maintain a safe, supportive learning environment.',
+        ab3_title: '3. 4 Organizational Pillars',
+        ab3_desc: 'Guided by Competence, Responsiveness, Professionalism, and Confidentiality (safeguarding trust and privacy in every shared story).',
+        pilar_kicker: 'Training & Support Framework',
+        pilar_title: '4 Pillars of UPPKS Peer Counselor Coaching',
+        pilar_badge: 'Active Standard',
+        p1_title: 'Selection & Basic Orientation',
+        p1_desc: 'Equipping prospective peer counselors with empathy, role boundaries, and confidentiality ethics.',
+        p2_title: 'Counseling Skills Training',
+        p2_desc: 'Practicing active listening, paraphrasing, open-ended questions, and peer discussion facilitation.',
+        p3_title: 'Supervision & Routine Reflection',
+        p3_desc: 'Regular anonymous case reviews with advisors to maintain quality peer support.',
+        p4_title: 'Referral & Professional Network',
+        p4_desc: 'Connecting cases beyond peer capacity to professional counselors or appropriate services.',
+        mod_kicker: 'Curriculum & Programs',
+        mod_title: '6 Peer Counselor Training & Coaching Modules',
+        flt_all: 'All',
+        flt_basic: 'Basic Training',
+        flt_supervision: 'Coaching & Supervision',
+        flt_edu: 'Education & Referral',
+        m1_meta: 'Core Communication',
+        m1_title: 'Active Listening & Empathy',
+        m1_desc: 'Practicing verbal and non-verbal attentiveness without judgment, summarizing key points, and building trust during peer sharing.',
+        m2_meta: 'Code of Ethics',
+        m2_title: 'Peer Counselor Ethics & Role Boundaries',
+        m2_desc: 'Understanding confidentiality, voluntariness, peer counselor limits, and when to involve advisors or specialists.',
+        m3_meta: 'Case Support',
+        m3_title: 'Group Supervision & Debriefing',
+        m3_desc: 'Periodic coaching sessions to review support progress, refine communication, and prevent emotional exhaustion.',
+        m4_meta: 'Self-Regulation',
+        m4_title: 'Stress Management & Counselor Self-Care',
+        m4_desc: 'Building emotional recovery habits, managing academic/activity load, and maintaining healthy boundaries.',
+        m5_meta: 'Preventive',
+        m5_title: 'Mental Health & Peer Relationship Campaigns',
+        m5_desc: 'Hosting thematic discussions, light workshops, and peer educational media on adaptation, emotions, and healthy communication.',
+        m6_meta: 'Safe Protocol',
+        m6_title: 'Referral Flow & Emergency Response',
+        m6_desc: 'Practical guidance on recognizing high-risk situations and escalating safely to advisors or professionals.',
+        flow_kicker: 'Structured Stages',
+        flow_title: 'Peer Counselor Training & Coaching Flow',
+        f1_title: 'Registration & Selection',
+        f1_desc: 'Selecting committed, open-minded peer counselor candidates who uphold ethics.',
+        f2_title: 'Module Training',
+        f2_desc: 'Completing foundational peer counseling skills training and case simulations.',
+        f3_title: 'Guided Practice',
+        f3_desc: 'Conducting initial peer support under UPPKS advisor supervision.',
+        f4_title: 'Advanced Coaching',
+        f4_desc: 'Ongoing evaluation, thematic capacity building, and advanced material enrichment.',
+        ann_badge: '📢 Official New Member Information',
+        ann_title: 'UPPKS Selection Results Announcement',
+        ann_desc: 'List of applicants who passed administrative and interview selection for UPPKS SMAS Al-Fityan School Medan.',
+        ann_status_label: 'Status:',
+        ann_search: 'Search name or grade (e.g., X, XI, Aisyah)...',
+        div_all: 'All Divisions',
+        div_media: 'Media',
+        div_humas: 'Humas',
+        div_training: 'Pelatihan & Pembinaan',
+        ann_note: 'Orientation Note: Listed participants are advised to follow orientation updates and confirm through official UPPKS advisors/board channels.',
+        ann_form_btn: 'Registration Form',
+        tc_badge: '💬 Peer Sharing & Counseling Service',
+        tc_desc: 'Dealing with academic pressure, assignment stress, or just need someone to talk to? Do not hold it in alone. Message us via Instagram DM, and we will listen with empathy and 100% confidentiality.',
+        qna_kicker: 'Information & Q&A',
+        q1_title: 'What is UPPKS and who can join?',
+        q1_desc: 'UPPKS is the Peer Counselor Training and Coaching Unit at SMAS Al-Fityan School Medan. It is open to active students interested in leadership, peer counseling, media creativity, and public relations.',
+        q2_title: 'Is sharing in Teman Cerita kept confidential?',
+        q2_desc: 'Yes! Confidentiality is one of our core pillars. Your privacy and shared concerns are protected by peer counselors and supervising advisors.',
+        q3_title: 'What is the selection process for new UPPKS members?',
+        q3_desc: 'It is simple: 1) Fill out the online registration form via Google Form, 2) Complete a brief interview for your chosen division, 3) Check results on the announcement page and join new member orientation!',
+        rec_title: 'Join Us at UPPKS',
+        rec_desc: 'Choose your focus area (Media, Humas, or Pelatihan & Pembinaan). Official registration is handled directly through the UPPKS SMAS Al-Fityan School Medan Google Form.',
+        rec_btn: 'Open Registration Form (Google Form)',
+        footer_copy: '© 2026 UPPKS SMAS Al-Fityan School Medan. All Rights Reserved.',
+        music_btn: 'Music',
+        item_accepted: 'Accepted • Awaiting new member orientation info.',
+        item_not_found: 'No matching name or keyword found in the selection results.',
+        item_not_found_sub: 'Check spelling or look for official UPPKS announcement updates.'
+      },
+      ar: {
+        splash_skip: 'تخطي ←',
+        splash_sub: 'وحدة تدريب وتوجيه المرشدين الأقران • SMAS Al-Fityan School Medan',
+        nav_home: 'الرئيسية',
+        nav_edu: 'ركن التوعية',
+        nav_about: 'التعريف والوحدات',
+        nav_about_mobile: 'التعريف ووحدات التوجيه',
+        nav_ann: 'الإعلانات',
+        nav_ann_mobile: 'إعلانات القبول',
+        nav_cta: 'سجّل الآن',
+        nav_cta_mobile: 'تسجيل الأعضاء الجدد (Google Form)',
+        hero_badge: '✨ وحدة تدريب وتوجيه المرشدين الأقران • منذ 2022',
+        hero_desc: 'بناء بيئة مدرسية آمنة وداعمة ومفعمة بالتعاطف من خلال التوعية بالصحة النفسية ومناهضة التنمر وتدريب المرشدين الأقران والمساندة الموثوقة.',
+        hero_btn_ann: 'إعلانات القبول',
+        scroll_down: 'مرّر للأسفل',
+        menu_kicker: 'الخدمات والمعلومات',
+        menu_title: 'القائمة الرئيسية لـ UPPKS',
+        card1_tag: 'قسم مميز',
+        card1_desc: 'مفاهيم الصحة النفسية لليافعين، مخاطر التنمر، ودروس مستفادة من قضايا واقعية.',
+        read_more: 'اقرأ المزيد',
+        card2_tag: 'نتائج القبول',
+        card2_title: 'إعلانات UPPKS',
+        card2_desc: 'اطلع على أسماء المقبولين وتوزيع الأقسام ومواعيد اللقاء التعريفي.',
+        card2_cta: 'عرض الإعلانات',
+        card3_tag: 'الإرشاد بين الأقران',
+        card3_desc: 'مساحة آمنة للحديث دون أحكام مسبقة مع الحفاظ الكامل على السرية بنسبة 100%.',
+        card3_cta: 'ابدأ الحديث',
+        card4_tag: 'استقطاب الأعضاء',
+        card4_title: 'التسجيل في UPPKS',
+        card4_desc: 'انضم إلى قسم Media أو Humas أو Pelatihan & Pembinaan لدورة 2027/2028.',
+        card4_cta: 'افتح نموذج التسجيل',
+        edu_badge: '📚 مركز التوعية والاهتمام بالطلاب',
+        edu_desc: 'فهم الصحة النفسية وآثار التنمر هو الخطوة الأولى لبناء مجتمع مدرسي متراحم.',
+        topic_1: 'المحور 01',
+        edu1_title: 'العناية بالصحة النفسية لليافعين',
+        edu1_desc: 'تحمل المرحلة الثانوية ضغوطاً دراسية وعلاقات اجتماعية وبحثاً عن الذات؛ والشعور بالقلق أو الإرهاق أمر طبيعي لكنه يحتاج إلى مساندة.',
+        edu1_b1_title: 'تعرّف على مؤشرات الإرهاق النفسي',
+        edu1_b1_desc: 'تغير أنماط النوم، صعوبة التركيز في الدراسة، سرعة الانفعال، أو الميل إلى العزلة.',
+        edu1_b2_title: 'خطوات بسيطة للتوازن',
+        edu1_b2_desc: 'خذ فترات راحة من الشاشات، ونظّم أولوياتك، وتحدّث مع الوالدين أو المرشد التربوي أو الأقران.',
+        topic_2: 'المحور 02',
+        edu2_title: 'لا للتنمر بجميع أشكاله',
+        edu2_desc: 'التنمر سلوك عدواني متكرر يهدف إلى إيذاء أو إهانة شخص يُنظر إليه كأقل قوة، وغالباً ما يبدأ تحت مسمى "مجرد مزاح".',
+        bul1_title: '🗣️ التنمر اللفظي',
+        bul1_desc: 'السخرية من الشكل أو إطلاق ألقاب مسيئة أو الإهانة أمام الآخرين.',
+        bul2_title: '🚫 التنمر الاجتماعي',
+        bul2_desc: 'استبعاد زميل عمداً من المجموعة أو نشر الشائعات أو تشويه السمعة.',
+        bul3_title: '📱 التنمر الإلكتروني',
+        bul3_desc: 'التعليقات المسيئة أو نشر الصور والمعلومات دون إذن أو التهديد عبر المنصات.',
+        bul4_title: '🛡️ كن سنداً إيجابياً',
+        bul4_desc: 'لا تشارك في الضحك أو السخرية؛ ساند المتضرر وأبلغ إدارة المدرسة.',
+        case_badge: '📰 إضاءة إخبارية وتأمل في قضية',
+        case_title: 'دروس من قضايا تنمر اليافعين (قضية Silva)',
+        case_subbadge: 'دروس مهمة للطلاب',
+        case_p1: 'سلّطت تقارير إخبارية الضوء على قضية تنمر حادة طالت طالباً يُدعى Silva، بدأت بخلافات وضغوط بين الأقران وتطورت إلى آثار جسدية ونفسية جسيمة.',
+        case_p2: 'تُعد هذه القضية تذكيراً واضحاً بأن التنمر لا يجوز الاستهانة به أبداً؛ فما يبدأ كخلاف عابر أو ضغط جماعي قد يترك جروحاً عميقة ويؤثر على مستقبل الطالب إذا غابت المساندة.',
+        case_quote: '"كلمة جارحة أو صمت عند إيذاء زميل قد يترك أثراً كبيراً في حياة الإنسان، بينما مدّ يد العون والاهتمام الصادق يجدد الأمل."',
+        case_lessons_title: '3 دروس لنا',
+        case_l1: 'لا تكتم الأمر وحدك: إذا واجهت ضغطاً أو تهديداً من أقرانك، تحدّث فوراً مع الوالدين أو الإرشاد أو UPPKS.',
+        case_l2: 'انتبه لزملائك: لاحظ من يبدو حزيناً أو متردداً عن المدرسة أو منعزلاً، واسأله باهتمام صادق.',
+        case_l3: 'ثقافة الاحترام المتبادل: اجعل SMAS Al-Fityan School Medan بيئة أخوّة خالية من السخرية والأذى.',
+        about_kicker: 'الهوية ومعايير العمل',
+        about_title: 'عن UPPKS في SMAS Al-Fityan School Medan',
+        ab1_title: '1. ما هي UPPKS؟',
+        ab1_desc: 'وحدة تدريب وتوجيه المرشدين الأقران هي إطار طلابي رسمي لتطوير الذات والإرشاد بين الأقران والدعم النفسي والأنشطة الإيجابية في المدرسة.',
+        ab2_title: '2. الهدف الأساسي',
+        ab2_desc: 'تشكيل جسر تعاطف يساعد الطلاب على تجاوز تحديات المرحلة، وتوجيه الطاقات الإيجابية، وتعزيز بيئة مدرسية آمنة ومحفزة للتعلم.',
+        ab3_title: '3. ركائز العمل الأربع',
+        ab3_desc: 'تقوم على الكفاءة (Competence)، والاستجابة (Responsiveness)، والمهنية (Professionalism)، والسرية والأمانة (Confidentiality).',
+        pilar_kicker: 'إطار التدريب والمساندة',
+        pilar_title: 'ركائز توجيه المرشدين الأقران في UPPKS',
+        pilar_badge: 'معيار نشط',
+        p1_title: 'الاختيار والتهيئة الأساسية',
+        p1_desc: 'تأهيل المرشحين على التعاطف وحدود الدور وأخلاقيات حفظ السرية.',
+        p2_title: 'تدريب مهارات الإرشاد',
+        p2_desc: 'التدرب على الإنصات الفعّال وإعادة الصياغة والأسئلة المفتوحة وإدارة الحوار.',
+        p3_title: 'الإشراف والتأمل الدوري',
+        p3_desc: 'جلسات مراجعة دورية للحالات بشكل مجهول الهوية مع المشرفين لضمان جودة المساندة.',
+        p4_title: 'الإحالة والشبكة المختصة',
+        p4_desc: 'إحالة الحالات التي تتجاوز نطاق الأقران إلى المختصين أو الجهات المعنية.',
+        mod_kicker: 'المنهج والبرامج',
+        mod_title: '6 وحدات لتدريب وتوجيه المرشدين الأقران',
+        flt_all: 'الكل',
+        flt_basic: 'التدريب الأساسي',
+        flt_supervision: 'التوجيه والإشراف',
+        flt_edu: 'التوعية والإحالة',
+        m1_meta: 'التواصل الأساسي',
+        m1_title: 'الإنصات الفعّال والتعاطف',
+        m1_desc: 'التدرب على التقاط الرسائل اللفظية وغير اللفظية دون إصدار أحكام وبناء الثقة أثناء الحوار.',
+        m2_meta: 'ميثاق الأخلاقيات',
+        m2_title: 'أخلاقيات المرشد وحدود الدور',
+        m2_desc: 'فهم السرية والطوعية وحدود دور المرشد ومتى يتم إشراك المشرف أو المختص.',
+        m3_meta: 'متابعة الحالات',
+        m3_title: 'الإشراف الجماعي والمراجعة',
+        m3_desc: 'لقاءات توجيهية دورية لمتابعة المساندة وتطوير التواصل والوقاية من الإرهاق العاطفي.',
+        m4_meta: 'العناية بالذات',
+        m4_title: 'إدارة الضغوط والعناية الذاتية',
+        m4_desc: 'اكتساب أساليب التوازن النفسي وتنظيم الأعباء الدراسية والنشاطية بحدود صحية.',
+        m5_meta: 'وقائي',
+        m5_title: 'حملات الصحة النفسية والعلاقات',
+        m5_desc: 'تنظيم نقاشات موضوعية وورش مبسطة ومواد توعوية حول التكيف وإدارة المشاعر والتواصل الإيجابي.',
+        m6_meta: 'إجراء آمن',
+        m6_title: 'مسار الإحالة والاستجابة الطارئة',
+        m6_desc: 'إرشادات عملية للتعرف على الحالات عالية الخطورة وتحويلها بأمان إلى المشرف أو المختص.',
+        flow_kicker: 'مراحل متدرجة',
+        flow_title: 'مسار تدريب وتوجيه المرشدين الأقران',
+        f1_title: 'التسجيل والاختيار',
+        f1_desc: 'اختيار المرشحين الملتزمين والمنفتحين والمحافظين على الأخلاقيات.',
+        f2_title: 'تدريب الوحدات',
+        f2_desc: 'إتمام التدريب الأساسي لمهارات الإرشاد ومحاكاة الحالات.',
+        f3_title: 'التطبيق الموجّه',
+        f3_desc: 'ممارسة المساندة الأولية تحت إشراف مشرفي UPPKS.',
+        f4_title: 'التوجيه المتقدم',
+        f4_desc: 'تقييم مستمر وتعزيز القدرات وإثراء المحتوى الإرشادي.',
+        ann_badge: '📢 معلومات رسمية للأعضاء الجدد',
+        ann_title: 'إعلان نتائج القبول في UPPKS',
+        ann_desc: 'قائمة المتقدمين الذين اجتازوا مرحلتي الملفات والمقابلة في UPPKS ضمن SMAS Al-Fityan School Medan.',
+        ann_status_label: 'الحالة:',
+        ann_search: 'ابحث بالاسم أو الصف (مثال: X, XI, Aisyah)...',
+        div_all: 'جميع الأقسام',
+        div_media: 'Media',
+        div_humas: 'Humas',
+        div_training: 'Pelatihan & Pembinaan',
+        ann_note: 'ملاحظة اللقاء التعريفي: يُرجى من الأسماء المذكورة متابعة تفاصيل اللقاء التعريفي والتأكيد عبر قنوات إشراف وإدارة UPPKS الرسمية.',
+        ann_form_btn: 'نموذج التسجيل',
+        tc_badge: '💬 خدمة الفضفضة والإرشاد بين الأقران',
+        tc_desc: 'هل تواجه ضغطاً دراسياً أو إرهاقاً في الواجبات أو تحتاج إلى من يسمعك؟ لا تحتفظ بالأمر وحدك؛ راسلنا عبر رسائل Instagram وسنستمع بتعاطف وسرية تامة 100%.',
+        qna_kicker: 'المعلومات والأسئلة الشائعة',
+        q1_title: 'ما هي UPPKS ومن يمكنه الانضمام؟',
+        q1_desc: 'UPPKS هي وحدة تدريب وتوجيه المرشدين الأقران في SMAS Al-Fityan School Medan، وهي متاحة للطلاب والطالبات المهتمين بالقيادة والإرشاد بين الأقران والإعلام والعلاقات.',
+        q2_title: 'هل الحديث في Teman Cerita محفوظ السرية؟',
+        q2_desc: 'نعم بالتأكيد؛ فالسرية من الركائز الأساسية لدينا، وتُصان خصوصية ما تشاركه من قِبل المرشدين والمشرفين.',
+        q3_title: 'ما خطوات التقديم لعضوية UPPKS الجديدة؟',
+        q3_desc: 'الخطوات بسيطة: 1) تعبئة نموذج التسجيل عبر Google Form، 2) إجراء مقابلة قصيرة للقسم المختار، 3) متابعة النتائج في صفحة الإعلانات وحضور اللقاء التعريفي.',
+        rec_title: 'انضم إلينا في UPPKS',
+        rec_desc: 'اختر مجال اهتمامك (Media أو Humas أو Pelatihan & Pembinaan)، ويتم التسجيل الرسمي مباشرة عبر نموذج Google Form الخاص بـ UPPKS في SMAS Al-Fityan School Medan.',
+        rec_btn: 'فتح نموذج التسجيل (Google Form)',
+        footer_copy: '© 2026 UPPKS SMAS Al-Fityan School Medan. جميع الحقوق محفوظة.',
+        music_btn: 'الموسيقى',
+        item_accepted: 'مقبول • بانتظار تفاصيل اللقاء التعريفي للأعضاء الجدد.',
+        item_not_found: 'لم يتم العثور على اسم أو كلمة مطابقة في نتائج القبول.',
+        item_not_found_sub: 'تحقق من كتابة الاسم أو راجع تحديثات الإعلان الرسمي لـ UPPKS.'
+      }
+    };
+
+    /* Data & Logika Pengumuman Hasil Seleksi UPPKS */
+    const pengumumanSeleksi = [
+      {
+        nama: 'Contoh Peserta 1',
+        kelas: 'X SMA',
+        bidang: 'Media',
+        gelombang: 'Periode 2027/2028'
+      },
+      {
+        nama: 'Contoh Peserta 2',
+        kelas: 'X SMA',
+        bidang: 'Humas',
+        gelombang: 'Periode 2027/2028'
+      },
+      {
+        nama: 'Contoh Peserta 3',
+        kelas: 'XI SMA',
+        bidang: 'Pelatihan & Pembinaan',
+        gelombang: 'Periode 2027/2028'
+      }
+    ];
+
+    let currentLang = 'id';
+    let renderSeleksiFn = null;
+
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : 'id';
+      const dict = TRANSLATIONS[currentLang];
+      const mainEl = document.getElementById('translatable-content');
+      const headerEl = document.getElementById('main-header');
+
+      document.documentElement.lang = currentLang;
+      document.body.classList.toggle('lang-ar', currentLang === 'ar');
+
+      if (headerEl) {
+        headerEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      }
+
+      if (mainEl) {
+        mainEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
+
+      const currentLangLabel = document.getElementById('current-lang-label');
+      if (currentLangLabel) {
+        currentLangLabel.textContent = currentLang.toUpperCase();
+      }
+
+      document.querySelectorAll('.lang-pill').forEach((pill) => {
+        pill.classList.toggle('active', pill.getAttribute('data-set-lang') === currentLang);
+      });
+
+      if (typeof renderSeleksiFn === 'function') {
+        renderSeleksiFn();
+      }
+    }
+
+    (function () {
+      const langBtn = document.getElementById('btn-lang-menu');
+      const langMenu = document.getElementById('lang-dropdown-menu');
+      const langWrap = document.getElementById('lang-dropdown-wrap');
+
+      if (langBtn && langMenu) {
+        langBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isHidden = langMenu.classList.toggle('hidden');
+          langBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+
+      document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const chosen = btn.getAttribute('data-set-lang');
+          applyLanguage(chosen);
+          if (langMenu && langBtn) {
+            langMenu.classList.add('hidden');
+            langBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (langWrap && !langWrap.contains(e.target) && langMenu && langBtn) {
+          langMenu.classList.add('hidden');
+          langBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      applyLanguage('id');
+    })();
 
     (function () {
       const splash = document.getElementById('uppks-splash');
@@ -1385,7 +2090,6 @@
       showSlide(currentSlideIndex);
     }
 
-    // Latar berbeda tiap bagian: dibangun lalu berganti saat scroll
     (function () {
       const $ = (id) => document.getElementById(id);
       const rb = $('th-ribbon'), bk = $('th-bokeh'), stz = $('th-stars');
@@ -1433,7 +2137,6 @@
       Object.keys(map).forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
     })();
 
-    // Debu emas di latar seluruh halaman
     (function () {
       const bg = document.getElementById('site-bg');
       if (!bg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1450,7 +2153,6 @@
       }
     })();
 
-    // Debu emas melayang di hero
     (function () {
       const fx = document.getElementById('hero-fx');
       if (!fx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1497,31 +2199,6 @@
       });
     });
 
-    /* Data & Logika Pengumuman Hasil Seleksi UPPKS */
-    const pengumumanSeleksi = [
-      {
-        nama: 'Contoh Peserta 1',
-        kelas: 'X SMA',
-        bidang: 'Media',
-        gelombang: 'Periode 2027/2028',
-        catatan: 'Diterima • Menunggu info orientasi anggota baru.'
-      },
-      {
-        nama: 'Contoh Peserta 2',
-        kelas: 'X SMA',
-        bidang: 'Humas',
-        gelombang: 'Periode 2027/2028',
-        catatan: 'Diterima • Menunggu info orientasi anggota baru.'
-      },
-      {
-        nama: 'Contoh Peserta 3',
-        kelas: 'XI SMA',
-        bidang: 'Pelatihan & Pembinaan',
-        gelombang: 'Periode 2027/2028',
-        catatan: 'Diterima • Menunggu info orientasi anggota baru.'
-      }
-    ];
-
     (function () {
       const listGrid = document.getElementById('seleksi-list-grid');
       const searchInput = document.getElementById('cari-peserta-seleksi');
@@ -1533,12 +2210,11 @@
       let activeBidang = 'all';
 
       if (statusBadge) {
-        statusBadge.textContent = pengumumanSeleksi.length > 0
-          ? `${pengumumanSeleksi.length} Nama Terdaftar`
-          : 'Menunggu Rilis Hasil Seleksi';
+        statusBadge.textContent = `${pengumumanSeleksi.length}`;
       }
 
       function renderSeleksi() {
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
         const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
 
         const filtered = pengumumanSeleksi.filter((item) => {
@@ -1554,8 +2230,8 @@
         if (filtered.length === 0) {
           listGrid.innerHTML = `
             <div class="col-span-full rounded-2xl border border-dashed border-gray-300 bg-gray-50/70 p-8 text-center">
-              <p class="text-sm font-bold text-navy">Nama atau kata kunci tidak ditemukan pada daftar hasil seleksi.</p>
-              <p class="text-xs text-gray-500 mt-1">Pastikan ejaan nama sudah sesuai atau periksa kembali pembaruan pengumuman resmi UPPKS.</p>
+              <p class="text-sm font-bold text-navy">${dict.item_not_found}</p>
+              <p class="text-xs text-gray-500 mt-1">${dict.item_not_found_sub}</p>
             </div>
           `;
           return;
@@ -1571,12 +2247,14 @@
               </div>
               <h3 class="mt-3 text-lg font-extrabold text-navy">${item.nama}</h3>
               <p class="text-xs font-semibold text-gold-dark mt-0.5">${item.gelombang}</p>
-              <p class="mt-3 text-xs text-gray-600 leading-relaxed border-t border-navy/10 pt-2.5">${item.catatan}</p>
+              <p class="mt-3 text-xs text-gray-600 leading-relaxed border-t border-navy/10 pt-2.5">${dict.item_accepted}</p>
             </article>
           `
           )
           .join('');
       }
+
+      renderSeleksiFn = renderSeleksi;
 
       seleksiTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
@@ -1594,7 +2272,6 @@
       renderSeleksi();
     })();
 
-    /* Tampilkan Tombol Pintasan Cepat saat Halaman Di-scroll */
     (function () {
       const fab = document.getElementById('quick-jump-fab');
       if (!fab) return;
@@ -1609,9 +2286,141 @@
         }
       });
     })();
+
+    /* Kontrol Pemutar Musik Lofi */
+    (function () {
+      const audio = document.getElementById('lofi-audio');
+      const group = document.getElementById('music-dock-group');
+      const mainBtn = document.getElementById('btn-music-main');
+      const mainIcon = document.getElementById('icon-music-main');
+      const mainText = document.getElementById('text-music-main');
+      const pauseBtn = document.getElementById('btn-music-pause');
+      const pauseIcon = document.getElementById('icon-music-pause');
+      const skipBtn = document.getElementById('btn-music-skip');
+      const muteBtn = document.getElementById('btn-music-mute');
+      const muteIcon = document.getElementById('icon-music-mute');
+      const volumeSlider = document.getElementById('music-volume-slider');
+
+      if (!audio || !group || !mainBtn || !pauseBtn || !skipBtn || !muteBtn || !volumeSlider) return;
+
+      let lastVolume = Number(volumeSlider.value) / 100 || 0.3;
+      let audioError = false;
+      audio.volume = lastVolume;
+
+      function syncPlayState() {
+        if (audioError) {
+          if (mainText) mainText.textContent = 'File Belum Ada';
+          if (pauseIcon) pauseIcon.className = 'fa-solid fa-triangle-exclamation';
+          return;
+        }
+        const isPlaying = !audio.paused;
+        if (pauseIcon) {
+          pauseIcon.className = isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+        }
+        if (mainIcon) {
+          mainIcon.className = isPlaying ? 'fa-solid fa-volume-high' : 'fa-solid fa-music';
+        }
+        if (mainText) {
+          mainText.textContent = isPlaying ? 'Lofi Aktif' : (TRANSLATIONS[currentLang]?.music_btn || 'Musik');
+        }
+      }
+
+      function syncMuteState() {
+        const isMuted = audio.muted || audio.volume === 0;
+        if (muteIcon) {
+          muteIcon.className = isMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+        }
+      }
+
+      function togglePlay() {
+        if (audioError) return;
+        if (audio.paused) {
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(syncPlayState).catch(syncPlayState);
+          } else {
+            syncPlayState();
+          }
+        } else {
+          audio.pause();
+          syncPlayState();
+        }
+      }
+
+      mainBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const panelOpen = group.classList.contains('is-open');
+        if (!panelOpen) {
+          group.classList.add('is-open');
+          mainBtn.setAttribute('aria-expanded', 'true');
+          if (audio.paused && !audioError) {
+            togglePlay();
+          }
+        } else {
+          togglePlay();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!group.contains(e.target)) {
+          group.classList.remove('is-open');
+          mainBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      pauseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        togglePlay();
+      });
+
+      skipBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (audioError) return;
+        if (!isNaN(audio.duration) && audio.duration > 0) {
+          const nextTime = audio.currentTime + 15;
+          audio.currentTime = nextTime < audio.duration - 2 ? nextTime : 0;
+          if (audio.paused) {
+            togglePlay();
+          }
+        }
+      });
+
+      muteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (audio.muted || audio.volume === 0) {
+          audio.muted = false;
+          audio.volume = lastVolume > 0 ? lastVolume : 0.3;
+          volumeSlider.value = String(Math.round(audio.volume * 100));
+        } else {
+          lastVolume = audio.volume > 0 ? audio.volume : 0.3;
+          audio.muted = true;
+        }
+        syncMuteState();
+      });
+
+      volumeSlider.addEventListener('input', (e) => {
+        e.stopPropagation();
+        const val = Number(volumeSlider.value) / 100;
+        audio.volume = val;
+        audio.muted = val === 0;
+        if (val > 0) lastVolume = val;
+        syncMuteState();
+      });
+
+      audio.addEventListener('error', () => {
+        audioError = true;
+        syncPlayState();
+      });
+
+      audio.addEventListener('canplay', () => {
+        audioError = false;
+        syncPlayState();
+      });
+
+      audio.addEventListener('play', syncPlayState);
+      audio.addEventListener('pause', syncPlayState);
+      audio.addEventListener('volumechange', syncMuteState);
+    })();
   </script>
 </body>
 </html>
-```[cite: 10]
-
-Tinggal sesuaikan array `pengumumanSeleksi` dengan nama peserta asli dan *upload* `index.html` ke *branch* `main` di GitHub kamu[cite: 10].
